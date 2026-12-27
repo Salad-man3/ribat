@@ -5,8 +5,6 @@ lessons in any subject, members and their families, teachers, schedules set by t
 prayer times, attendance and progress that teachers record **offline** in class, a family portal,
 in-app notifications, and a full audit trail. Installable PWA in Arabic (RTL) and English.
 
-[![CI](https://github.com/Salad-man3/ribat/actions/workflows/ci.yml/badge.svg)](https://github.com/Salad-man3/ribat/actions/workflows/ci.yml)
-
 <p align="center">
   <strong>▶ <a href="https://salad-man3.github.io/#ribat">Watch the five-minute tour</a></strong>
   <br/><em>English narration, Arabic subtitles: the sheikh, a teacher whose phone goes offline mid-class, a student and his father.</em>
