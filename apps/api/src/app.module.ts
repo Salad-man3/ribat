@@ -27,6 +27,11 @@ import { AnnouncementsModule } from './announcements/announcements.module';
 import { StatsModule } from './stats/stats.module';
 import { ReportCardsModule } from './report-cards/report-cards.module';
 import { ExportModule } from './export/export.module';
+import { AlertsModule } from './alerts/alerts.module';
+import { PlansModule } from './plans/plans.module';
+import { PointsModule } from './points/points.module';
+import { StaffModule } from './staff/staff.module';
+import { StoreModule } from './store/store.module';
 
 @Module({
   imports: [
@@ -59,6 +64,11 @@ import { ExportModule } from './export/export.module';
     StatsModule,
     ReportCardsModule,
     ExportModule,
+    StaffModule,
+    AlertsModule,
+    PlansModule,
+    PointsModule,
+    StoreModule,
     JobsModule,
     AuthModule,
   ],

@@ -13,6 +13,7 @@ const base = {
   phone: '+963900000000',
   address: 'hidden',
   schoolGrade: null,
+  photoKey: null,
   schoolName: null,
   studyStatus: null,
   university: null,

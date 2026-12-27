@@ -198,14 +198,25 @@ export class MembershipsService {
       .member.findFirst({
         where: { id: memberId, status: 'ACTIVE' },
       });
-    if (!member?.phone) throw notFound();
+    if (!member) throw notFound();
+
+    const db = this.prisma.forOrganization(organizationId);
+    const seat = await db.membership.findFirst({
+      where: { memberId, status: 'ACTIVE' },
+    });
+    if (seat?.role === 'SHEIKH') {
+      throw forbidden('The sheikh membership cannot be changed');
+    }
+    if (!member.phone) throw notFound();
 
     const ensured = await this.identities.ensureIdentity(member.phone);
 
-    const db = this.prisma.forOrganization(organizationId);
     const existing = await db.membership.findFirst({
       where: { identityId: ensured.id },
     });
+    if (existing?.role === 'SHEIKH') {
+      throw forbidden('The sheikh membership cannot be changed');
+    }
     if (existing) {
       await db.membership.updateMany({
         where: { id: existing.id },
@@ -259,6 +270,9 @@ export class MembershipsService {
         where: { memberId, status: 'ACTIVE' },
       });
     if (!membership) throw notFound();
+    if (membership.role === 'SHEIKH') {
+      throw forbidden('The sheikh membership cannot be changed');
+    }
 
     const issued = await this.identities.issueSetupCode(
       membership.identityId,

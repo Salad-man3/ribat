@@ -1,4 +1,13 @@
 {
+  "period": {
+    "from": "من",
+    "to": "إلى"
+  },
+  "whatsapp": {
+    "previewTitle": "رسالة واتساب",
+    "previewBody": "النص",
+    "open": "فتح واتساب"
+  },
   "appName": "رباط",
   "tagline": "منصة عمليات التعليم في المسجد",
   "switchToArabic": "العربية",
@@ -26,10 +35,17 @@
     "support": "التواصل مع الاستضافة",
     "reports": "التقارير والإحصائيات",
     "more": "المزيد",
+    "decisions": "القرارات",
+    "plans": "الخطط",
+    "alerts": "التنبيهات",
+    "motivation": "التحفيز",
+    "team": "الفريق",
     "zone": {
       "today": "اليوم",
       "people": "الناس",
       "teaching": "التعليم",
+      "followup": "المتابعة",
+      "motivation": "التحفيز",
       "mosque": "المسجد",
       "record": "السجل"
     },
@@ -39,9 +55,84 @@
       "teach": "الحلقة"
     }
   },
+  "search": {
+    "placeholder": "ابحث عن طالب أو حلقة…",
+    "close": "إغلاق"
+  },
+  "decisions": {
+    "title": "ينتظر قرارك",
+    "subtitle": "طلبات الانضمام والأعذار وطلبات المتجر في مكان واحد.",
+    "review": "مراجعة",
+    "empty": "لا شيء ينتظر قرارك الآن.",
+    "kind": {
+      "JOIN": "طلب انضمام",
+      "EXCUSE": "طلب عذر",
+      "STORE": "طلب متجر"
+    }
+  },
+  "alerts": {
+    "title": "التنبيهات التلقائية",
+    "subtitle": "تُقيَّم القواعد كل مساء وتصل إشعارات داخل التطبيق.",
+    "rules": "القواعد",
+    "sentLog": "سجل المرسَل",
+    "threshold": "الحد: {{count}}",
+    "on": "مفعّل",
+    "off": "متوقف",
+    "kind": {
+      "CONSECUTIVE_ABSENCE": "غياب متتالٍ",
+      "CONSECUTIVE_LATE": "تأخر متتالٍ",
+      "NO_RECITATION": "انقطاع عن التسميع",
+      "PAGES_MILESTONE": "إنجاز صفحات"
+    }
+  },
+  "plans": {
+    "title": "خطط الحفظ",
+    "subtitle": "أهداف لكل جلسة؛ يحددها المعلم للحلقة أو الطالب.",
+    "empty": "لا خطط نشطة بعد.",
+    "row": "{{pages}} صفحة لكل جلسة · من {{start}}",
+    "pagesPerSession": "صفحات لكل جلسة",
+    "nextTarget": "هدف الجلسة القادمة",
+    "pageNumber": "من صفحة {{page}}",
+    "onTrack": "ضمن الخطة",
+    "behind": "متأخر عن الخطة — راجع مع المعلم",
+    "nextTargetShort": "هدف ص{{page}}",
+    "createTitle": "خطة جديدة",
+    "create": "حفظ الخطة",
+    "pickMaterial": "اختر المتن",
+    "startDate": "تاريخ البدء",
+    "activeList": "الخطط النشطة"
+  },
+  "motivation": {
+    "title": "التحفيز",
+    "subtitle": "النقاط والمتجر وشاشات العرض.",
+    "tabPoints": "النقاط",
+    "tabStore": "المتجر",
+    "tabTv": "الشاشة",
+    "tabLeaderboard": "لوحة الشرف",
+    "points": "النقاط",
+    "pointsHint": "تبدأ الأرصدة من الصفر عند التفعيل؛ الصرف لا يخفض ترتيب الأوائل.",
+    "enablePoints": "تفعيل النقاط",
+    "disablePoints": "إيقاف النقاط",
+    "lookupMember": "معرّف العضو",
+    "memberIdPlaceholder": "الصق UUID العضو",
+    "balance": "مجمّع {{earned}} · قابل للصرف {{spend}}",
+    "store": "الجوائز",
+    "tv": "الشاشات",
+    "createTv": "شاشة جديدة",
+    "defaultTvName": "شاشة البهو",
+    "tvHint": "افتح /tv/CODE في متصفح المسجد.",
+    "tvInvalid": "رمز الشاشة غير صالح.",
+    "tvLoading": "جارٍ التحميل…"
+  },
+  "team": {
+    "title": "الفريق",
+    "subtitle": "المعلمون والإداريون."
+  },
   "stats": {
     "title": "التقارير والإحصائيات",
     "staleHint": "تُحدَّث الأرقام ليلاً وقد يكون عمرها حتى 24 ساعة.",
+    "exportExcel": "تصدير CSV",
+    "exportPdf": "طباعة / PDF",
     "asOf": "اعتباراً من {{date}} · الأسبوع {{from}} – {{to}}",
     "activeMembers": "الأعضاء النشطون",
     "activeCourses": "الحلقات النشطة",
@@ -120,9 +211,11 @@
     "createPassword": "حفظ كلمة المرور",
     "haveSetupCode": "لدي رمز إعداد",
     "backToLogin": "العودة لتسجيل الدخول",
-    "demoTitle": "حسابات تجريبية",
+    "demoTitle": "دخول سريع",
     "demoHint": "حسابات وهمية، يرى كل منها جزءاً مختلفاً من المسجد نفسه.",
-    "demoOtherOrg": "شيخ مسجد آخر"
+    "demoOtherOrg": "شيخ مسجد آخر",
+    "seedTeacher": "معلّم",
+    "seedStudent": "طالب"
   },
   "demo": {
     "banner": "نسخة تجريبية — تختفي تغييراتك عند تحديث الصفحة.",
@@ -141,7 +234,9 @@
     "continue": "متابعة إلى إعداد كلمة المرور"
   },
   "staff": {
-    "homeTitle": "ردهة",
+    "homeTitle": "اليوم",
+    "decisionsPending": "{{count}} بانتظار قرارك",
+    "decisionsClear": "لا شيء ينتظر قرارك",
     "activeMembers": "الأعضاء النشطون",
     "activeTeachers": "المعلّمون النشطون",
     "activeCourses": "الحلقات النشطة",
@@ -165,10 +260,31 @@
     "todayAbsencesEmpty": "لم يُسجَّل غياب لحلقات اليوم بعد.",
     "todayMemorization": "{{count}} تسميع اليوم",
     "todayMemorizationEmpty": "لم يُسجَّل تسميع اليوم بعد.",
-    "todayMemorizationLine": "{{name}} · {{course}} · ص {{from}}–{{to}}",
-    "todayMemorizationSuffix": " · {{course}} · ص {{from}}–{{to}}",
-    "todayAbsenceLine": "{{name}} · {{course}}",
-    "reviewJoinApplications": "مراجعة {{count}} طلب انضمام"
+    "todayPages": "ص {{from}}–{{to}}",
+    "reviewJoinApplications": "مراجعة {{count}} طلب انضمام",
+    "kpiVsPrior": "مقارنة بالفترة السابقة",
+    "allPrograms": "كل البرامج",
+    "setupTitle": "البدء",
+    "setup": {
+      "courses": "أنشئ أول حلقة",
+      "teachers": "أضف معلّمين للفريق",
+      "members": "أضف طلاباً",
+      "join": "أنهِ طلبات الانضمام المعلّقة"
+    },
+    "todayHalaqat": "حلقات اليوم",
+    "todayHalaqatEmpty": "لا حلقات مجدولة اليوم",
+    "recordingComplete": "تم تسجيل الحضور",
+    "recordingPending": "{{marked}} / {{roster}} مسجّل",
+    "attendanceTrend": "منحنى الحضور",
+    "attendanceTrendEmpty": "لم يُسجَّل حضور في هذه الفترة",
+    "followUp": "يحتاج متابعة",
+    "followUpClear": "لا طلاب بانحضار منخفض في هذه الفترة",
+    "leaderboardEmpty": "لا حفظ مسجّل في هذه الفترة بعد"
+  },
+  "table": {
+    "selected": "{{count}} محدّد",
+    "selectAll": "تحديد الكل",
+    "selectRow": "تحديد الصف"
   },
   "memberOverview": {
     "studying": "حلقات يدرس فيها",
@@ -209,6 +325,18 @@
     "createTitle": "إضافة عضو",
     "create": "إنشاء العضو",
     "editTitle": "تعديل العضو",
+    "tabOverview": "نظرة عامة",
+    "tabPlan": "الخطة",
+    "idCardTitle": "بطاقة هوية العضو",
+    "idCardHint": "رمز QR قابل للإلغاء فقط — لا بيانات شخصية ولا دخول.",
+    "idCardPrint": "طباعة البطاقة",
+    "idCardIssue": "إصدار QR",
+    "idCardReissue": "إصدار QR جديد",
+    "idCardRevoke": "إلغاء QR",
+    "idCardIssueHint": "أصدر الرمز عندما تكون جاهزاً للطباعة. لا يُرسل شيء لجهات خارجية.",
+    "photoTitle": "صورة شخصية",
+    "photoEmpty": "لا صورة بعد.",
+    "photoUpload": "رفع صورة",
     "tabHifz": "الحفظ والوسوم",
     "tabAttendance": "الحضور",
     "tabFamily": "العائلة",
@@ -304,7 +432,9 @@
     "mode": {
       "existing": "عضو موجود",
       "new": "شخص جديد"
-    }
+    },
+    "whatsappShare": "واتساب",
+    "whatsappProgress": "مستجدات {{child}} من رباط"
   },
   "household": {
     "title": "الإخوة",
@@ -367,7 +497,9 @@
     "resetCode": "إصدار رمز إعداد جديد",
     "grant": "منح الصلاحية",
     "sendWhatsApp": "إرسال عبر واتساب",
-    "whatsappHint": "يفتح واتساب (التطبيق على الهاتف، واتساب ويب على الحاسوب). ما زلت تضغط إرسال. إن لم يكن ويب مسجّلاً، انسخ الرمز أعلاه."
+    "whatsappHint": "يفتح واتساب (التطبيق على الهاتف، واتساب ويب على الحاسوب). ما زلت تضغط إرسال. إن لم يكن ويب مسجّلاً، انسخ الرمز أعلاه.",
+    "issueIdCard": "إصدار رمز بطاقة الهوية",
+    "idCardToken": "رمز QR (يُطبع على البطاقة)"
   },
   "roles": {
     "title": "الأدوار والصلاحيات",
@@ -414,6 +546,8 @@
   },
   "settings": {
     "title": "إعدادات",
+    "indexTitle": "ابحث عن إعداد",
+    "indexPlaceholder": "بحث في الإعدادات…",
     "hub": {
       "mosque": "إعدادات المسجد",
       "extraFields": "حقول إضافية"
@@ -472,6 +606,8 @@
     "name": "اسم المسجد",
     "locale": "اللغة الافتراضية",
     "pointsEnabled": "تفعيل النقاط",
+    "storeEnabled": "تفعيل متجر الجوائز",
+    "photosEnabled": "السماح بصور الأعضاء",
     "tagsEnabled": "تفعيل وسوم الأعضاء",
     "tagsEnabledHint": "إنشاء الوسوم وربطها بالأعضاء من صفحة الأدوار والصلاحيات.",
     "prayer": "مواقيت الصلاة",
@@ -479,6 +615,11 @@
     "prayerMethod": "طريقة الحساب",
     "latitude": "خط العرض",
     "longitude": "خط الطول",
+    "holidaysTitle": "عطل المسجد",
+    "holidayLabel": "الاسم",
+    "holidayFrom": "من",
+    "holidayTo": "إلى",
+    "holidayAdd": "إضافة عطلة",
     "offsets": "التعديلات (بالدقائق)",
     "offsetsHint": "قدّم أو أخّر الوقت المحسوب ليوافق جدول المسجد.",
     "prayers": {
@@ -938,6 +1079,7 @@
     "title": "وضع الحلقة",
     "today": "حلقات اليوم",
     "noKit": "يحتاج وضع الحلقة إلى اتصال واحد أولاً لتنزيل حلقات اليوم.",
+    "wrongAccount": "قائمة هذه الحلقة تخص حساباً آخر. سجّل الدخول بذلك الحساب، أو اتصل لتحديثها.",
     "historyBanner": "جلسة سابقة — {{date}}",
     "historyEdit": "تعديل",
     "historyViewOnly": "عرض فقط",
@@ -1216,6 +1358,14 @@
     },
     "passed": "ناجح",
     "failed": "لم ينجح",
+    "FOLLOW_UP_ALERT": {
+      "title": "يحتاج متابعة",
+      "body": "{{summary}}"
+    },
+    "STORE_REDEMPTION": {
+      "title": "طلب متجر",
+      "body": "طلب طالب جائزة."
+    },
     "ABSENCE_SUMMARY": {
       "title": "غيابات اليوم — {{date}}",
       "body": "{{items}}"
@@ -1338,6 +1488,7 @@
     "conflicts": "{{count}} تعارض في المواعيد — يمكنك الحفظ مع ذلك."
   },
   "staffCalendar": {
+    "overlaps": "تتداخل مع حلقة قبلها",
     "title": "تقويم الحلقات",
     "subtitle": "كل الحلقات والدروس في عرض أسبوعي.",
     "filterHalaqa": "حلقة",

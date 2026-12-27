@@ -53,6 +53,7 @@ export class MembersService {
     organizationId: string,
     input: CreateMemberInput,
     auditCtx: AuditContext,
+    actorRole?: string,
   ): Promise<MemberResponse> {
     const { customValues: customPatch, tagIds, ...rest } = input;
     const customValues =
@@ -68,7 +69,12 @@ export class MembersService {
       customValues,
     });
     if (tagIds !== undefined) {
-      await this.tags.setMemberTags(organizationId, member.id, tagIds);
+      await this.tags.setMemberTags(
+        organizationId,
+        member.id,
+        tagIds,
+        actorRole,
+      );
     }
     await this.audit.record(auditCtx, {
       action: 'member.created',
@@ -169,6 +175,7 @@ export class MembersService {
     id: string,
     input: UpdateMemberInput,
     auditCtx: AuditContext,
+    actorRole?: string,
   ): Promise<MemberResponse> {
     const before = await this.membersRepository.findById(organizationId, id);
     if (!before) {
@@ -190,7 +197,7 @@ export class MembersService {
             ),
           };
     if (tagIds !== undefined) {
-      await this.tags.setMemberTags(organizationId, id, tagIds);
+      await this.tags.setMemberTags(organizationId, id, tagIds, actorRole);
     }
     const member = await this.membersRepository.update(
       organizationId,

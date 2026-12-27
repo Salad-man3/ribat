@@ -40,6 +40,19 @@ test('CreateMemberSchema rejects invalid date format', () => {
   assert.equal(result.success, false);
 });
 
+test('CreateMemberSchema rejects an impossible birth date', () => {
+  assert.equal(
+    CreateMemberSchema.safeParse({ ...validMember, birthDate: '0222-02-22' })
+      .success,
+    false,
+  );
+  assert.equal(
+    CreateMemberSchema.safeParse({ ...validMember, birthDate: '2099-01-01' })
+      .success,
+    false,
+  );
+});
+
 test('CreateMemberSchema rejects invalid phone format', () => {
   const result = CreateMemberSchema.safeParse({
     ...validMember,

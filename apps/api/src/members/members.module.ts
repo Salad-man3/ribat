@@ -9,6 +9,8 @@ import { MemberNotesModule } from '../notes/member-notes.module';
 import { MembersController } from './members.controller';
 import { MembersRepository } from './members.repository';
 import { MembersService } from './members.service';
+import { MemberAccessTokensService } from './member-access-tokens.service';
+import { MemberPhotosService } from './member-photos.service';
 
 @Module({
   imports: [
@@ -21,7 +23,12 @@ import { MembersService } from './members.service';
     TagsModule,
   ],
   controllers: [MembersController],
-  providers: [MembersService, MembersRepository],
+  providers: [
+    MembersService,
+    MembersRepository,
+    MemberPhotosService,
+    MemberAccessTokensService,
+  ],
   exports: [MembersService],
 })
 export class MembersModule {}

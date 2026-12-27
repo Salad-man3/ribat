@@ -37,6 +37,10 @@ import {
   mergeTeacherMetrics,
 } from './stats-metrics';
 
+function csvCell(value: string): string {
+  return `"${value.replace(/"/g, '""')}"`;
+}
+
 const FALLING_BEHIND_MIN_MARKS = 3;
 const TOP_MEMBERS_LIMIT = 5;
 
@@ -251,6 +255,27 @@ export class StatsService {
       topMembers,
       fallingBehind,
     };
+  }
+
+  async dashboardCsv(
+    org: OrgContext,
+    query: StatsDashboardQuery,
+  ): Promise<string> {
+    const data = await this.dashboard(org, query);
+    const lines = [
+      'section,name,value',
+      `mosque,attendance_present,${data.mosque.attendancePresent}`,
+      `mosque,attendance_late,${data.mosque.attendanceLate}`,
+      `mosque,attendance_absent,${data.mosque.attendanceAbsent}`,
+      `mosque,pages_memorized,${data.mosque.pagesMemorized}`,
+    ];
+    for (const c of data.courses) {
+      lines.push(`course,${csvCell(c.courseName)},${c.attendanceRate ?? ''}`);
+    }
+    for (const row of data.fallingBehind) {
+      lines.push(`member,${csvCell(row.memberName)},${row.attendanceRate}`);
+    }
+    return '\uFEFF' + lines.join('\n');
   }
 
   async courseStats(

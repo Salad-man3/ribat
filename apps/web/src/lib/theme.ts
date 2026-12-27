@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 export const THEMES = [
   'auto',
+  'calm',
   'emerald',
   'nabawi',
   'iznik',
@@ -40,7 +41,7 @@ export function useTheme() {
   // index.html already applied the saved choice before first paint.
   const [theme, setThemeState] = useState<Theme>(() => {
     const saved = root().dataset.theme as Theme;
-    return THEMES.includes(saved) ? saved : 'emerald';
+    return THEMES.includes(saved) ? saved : 'calm';
   });
   const [pattern, setPatternState] = useState(
     () => root().dataset.pattern === 'on',

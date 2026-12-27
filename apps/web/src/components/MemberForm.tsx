@@ -134,6 +134,8 @@ export function MemberForm({
             type="date"
             className={inputClass}
             required
+            min="1900-01-01"
+            max={new Date().toISOString().slice(0, 10)}
             {...bind('birthDate')}
           />
         </Field>

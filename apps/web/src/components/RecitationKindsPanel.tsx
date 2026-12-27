@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { RecitationKindResponse } from '@ribat/shared';
 import { apiFetch } from '../api/api-fetch';
 import { Button } from './ui/button';
-import { Card, Empty, Field, inputClass } from './ui/form';
+import { Card, Empty, ErrorText, Field, inputClass } from './ui/form';
 
 export function RecitationKindsPanel() {
   const { t } = useTranslation();
@@ -55,9 +55,13 @@ export function RecitationKindsPanel() {
           {t('tags.add')}
         </Button>
       </div>
-      {kinds.isError ? null : kinds.data?.length === 0 ? (
+      {kinds.isError ? (
+        <ErrorText error={kinds.error} />
+      ) : kinds.data?.length === 0 ? (
         <Empty>{t('hifz.noKinds')}</Empty>
       ) : null}
+      {create.isError ? <ErrorText error={create.error} /> : null}
+      {archive.isError ? <ErrorText error={archive.error} /> : null}
       <ul className="mt-3 grid gap-1 text-sm">
         {kinds.data?.map((k) => (
           <li

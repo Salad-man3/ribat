@@ -129,6 +129,10 @@ export function HifzLogPage() {
       ? session.roster.filter((s) => normalizeArabic(s.name).includes(needle))
       : session.roster;
 
+  const planByMember = new Map(
+    (kit.planTargets ?? []).map((p) => [p.memberId, p]),
+  );
+
   const pick = search.get('student');
   const selected: Student | undefined =
     roster.find((s) => s.enrollmentId === pick) ??
@@ -255,6 +259,11 @@ export function HifzLogPage() {
                     {describePositionShort(pos, i18n.language, t)}
                     {loggedToday(s.memberId)
                       ? ` · ${t('classMode.loggedToday')}`
+                      : ''}
+                    {planByMember.get(s.memberId)
+                      ? ` · ${t('plans.nextTargetShort', {
+                          page: planByMember.get(s.memberId)!.nextTargetPage,
+                        })}`
                       : ''}
                   </span>
                 </button>

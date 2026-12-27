@@ -4,6 +4,7 @@ import {
   e164Phone,
   isoDate,
   isoDateTime,
+  personBirthDate,
   requiredName,
   uuid,
 } from './fields.js';
@@ -26,7 +27,7 @@ export const JoinApplicationWardSchema = z.object({
   firstName: requiredName,
   fatherName: requiredName,
   familyName: requiredName,
-  birthDate: isoDate,
+  birthDate: personBirthDate,
   relation: GuardianRelationSchema,
 });
 
@@ -36,7 +37,7 @@ export const CreateStudentJoinApplicationSchema = z.object({
   firstName: requiredName,
   fatherName: requiredName,
   familyName: requiredName,
-  birthDate: isoDate,
+  birthDate: personBirthDate,
 });
 
 export const CreateGuardianJoinApplicationSchema = z.object({

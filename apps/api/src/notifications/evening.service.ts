@@ -4,6 +4,7 @@ import { memberName } from '../courses/course.mapper';
 import { emit } from '../events/emit';
 import { PrismaService } from '../prisma/prisma.service';
 import { identitiesOf, notify } from './notify';
+import { AlertsService } from '../alerts/alerts.service';
 
 const RETENTION_DAYS = 90;
 
@@ -17,7 +18,10 @@ export class EveningService {
   static readonly HOUR = 21;
   static readonly MINUTE = 30;
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly alerts: AlertsService,
+  ) {}
 
   async run(organizationId: string, now = new Date()) {
     const org = await this.prisma.platform.organization.findUniqueOrThrow({
@@ -29,6 +33,10 @@ export class EveningService {
       absenceSummaries: await this.absenceSummary(organizationId, date),
       notTaken: await this.notTakenAlert(organizationId, date, now),
       homeworkMissed: await this.homeworkDueCheck(organizationId, date),
+      followUpAlerts: await this.alerts.evaluateAlertRules(
+        organizationId,
+        date,
+      ),
       pruned: await this.prune(organizationId, now),
     };
   }

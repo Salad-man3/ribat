@@ -251,6 +251,40 @@ enum NotificationType {
   SESSION_NOT_TAKEN
   ANNOUNCEMENT
   REPORT_CARD
+  FOLLOW_UP_ALERT
+  STORE_REDEMPTION
+}
+
+enum AlertRuleKind {
+  CONSECUTIVE_ABSENCE
+  CONSECUTIVE_LATE
+  NO_RECITATION
+  PAGES_MILESTONE
+}
+
+enum OrgHolidayScope {
+  ORGANIZATION
+  COURSES
+}
+
+enum MemorizationPlanStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+}
+
+enum PointEntryKind {
+  EARN
+  SPEND
+  ADJUST
+}
+
+enum StoreRedemptionStatus {
+  REQUESTED
+  APPROVED
+  DELIVERED
+  REJECTED
+  REFUNDED
 }
 
 enum AnnouncementTargetType {
@@ -330,6 +364,16 @@ model Organization {
   reportCards            ReportCard[]
   recitationKinds        RecitationKind[]
   awqafExams             AwqafExam[]
+  orgHolidays            OrgHoliday[]
+  alertRules             AlertRule[]
+  alertDeliveries        AlertDelivery[]
+  memorizationPlans      MemorizationPlan[]
+  pointActivities        PointActivity[]
+  pointEntries           PointEntry[]
+  storeItems             StoreItem[]
+  storeRedemptions       StoreRedemption[]
+  tvDisplays             TvDisplay[]
+  memberAccessTokens     MemberAccessToken[]
 
   @@index([status])
 }
@@ -477,6 +521,7 @@ model Member {
   updatedAt               DateTime              @updatedAt @db.Timestamptz(6)
   archivedAt              DateTime?             @db.Timestamptz(6)
   customValues            Json                  @default("{}")
+  photoKey                String?
   organization            Organization          @relation(fields: [organizationId], references: [id])
   household               Household?            @relation(fields: [householdId], references: [id])
   memberships             Membership[]
@@ -499,6 +544,10 @@ model Member {
   memberTags              MemberTag[]
   announcementsSent       Announcement[]        @relation("AnnouncementSender")
   reportCards             ReportCard[]
+  memorizationPlans       MemorizationPlan[]
+  pointEntries            PointEntry[]
+  storeRedemptions        StoreRedemption[]
+  memberAccessTokens      MemberAccessToken[]
 
   @@index([organizationId, status])
   @@index([organizationId, familyName, firstName])
@@ -561,6 +610,7 @@ model Material {
   memorizationTests MemorizationTest[]
   summaries         MemorizationSummary[]
   materialLogs      MaterialLog[]
+  memorizationPlans MemorizationPlan[]
 
   @@index([organizationId, archivedAt])
 }
@@ -615,6 +665,7 @@ model Course {
   memorizationLogs  MemorizationLog[]
   memorizationTests MemorizationTest[]
   reportCards       ReportCard[]
+  memorizationPlans MemorizationPlan[]
 
   @@index([organizationId, status])
   @@index([organizationId, programId])
@@ -1197,6 +1248,171 @@ model AuditLog {
 
   @@index([organizationId, entityType, entityId, createdAt(sort: Desc)])
   @@index([organizationId, createdAt(sort: Desc)])
+}
+
+// ---------------------------------------------------------------------------
+// Product redesign — holidays, alerts, plans, motivation (2026-12)
+// ---------------------------------------------------------------------------
+
+model OrgHoliday {
+  id             String          @id @default(uuid()) @db.Uuid
+  organizationId String          @db.Uuid
+  label          String
+  fromDate       DateTime        @db.Date
+  toDate         DateTime        @db.Date
+  scope          OrgHolidayScope @default(ORGANIZATION)
+  courseIds      Json            @default("[]")
+  createdAt      DateTime        @default(now()) @db.Timestamptz(6)
+  organization   Organization    @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, fromDate, toDate])
+}
+
+model AlertRule {
+  id             String        @id @default(uuid()) @db.Uuid
+  organizationId String        @db.Uuid
+  kind           AlertRuleKind
+  enabled        Boolean       @default(false)
+  threshold      Int
+  notifyGuardian Boolean       @default(true)
+  notifyTeacher  Boolean       @default(false)
+  notifyStaff    Boolean       @default(true)
+  repeatEveryDays Int?
+  createdAt      DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(6)
+  organization   Organization  @relation(fields: [organizationId], references: [id])
+  deliveries     AlertDelivery[]
+
+  @@unique([organizationId, kind])
+}
+
+model AlertDelivery {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  ruleId         String   @db.Uuid
+  memberId       String?  @db.Uuid
+  dedupeKey      String
+  summary        String
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  rule           AlertRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, dedupeKey])
+  @@index([organizationId, createdAt(sort: Desc)])
+}
+
+model MemorizationPlan {
+  id               String                 @id @default(uuid()) @db.Uuid
+  organizationId   String                 @db.Uuid
+  courseId         String?                @db.Uuid
+  memberId         String?                @db.Uuid
+  materialId       String                 @db.Uuid
+  pagesPerSession  Int
+  startDate        DateTime               @db.Date
+  status           MemorizationPlanStatus @default(ACTIVE)
+  createdAt        DateTime               @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime               @updatedAt @db.Timestamptz(6)
+  organization     Organization           @relation(fields: [organizationId], references: [id])
+  course           Course?                @relation(fields: [courseId], references: [id])
+  member           Member?                @relation(fields: [memberId], references: [id])
+  material         Material               @relation(fields: [materialId], references: [id])
+
+  @@index([organizationId, status])
+  @@index([courseId])
+  @@index([memberId])
+}
+
+model PointActivity {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  key            String
+  label          String
+  points         Int
+  config         Json         @default("{}")
+  active         Boolean      @default(true)
+  createdAt      DateTime     @default(now()) @db.Timestamptz(6)
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  entries        PointEntry[]
+
+  @@unique([organizationId, key])
+}
+
+model PointEntry {
+  id             String         @id @default(uuid()) @db.Uuid
+  organizationId String         @db.Uuid
+  memberId       String         @db.Uuid
+  kind           PointEntryKind
+  earnedDelta    Int            @default(0)
+  spendDelta     Int            @default(0)
+  note           String?
+  activityId     String?        @db.Uuid
+  idempotencyKey String?        @db.Uuid
+  voidedAt       DateTime?      @db.Timestamptz(6)
+  createdAt      DateTime       @default(now()) @db.Timestamptz(6)
+  organization   Organization   @relation(fields: [organizationId], references: [id])
+  member         Member         @relation(fields: [memberId], references: [id])
+  activity       PointActivity? @relation(fields: [activityId], references: [id])
+
+  @@unique([organizationId, idempotencyKey])
+  @@index([organizationId, memberId, createdAt(sort: Desc)])
+}
+
+model StoreItem {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  name           String
+  costPoints     Int
+  stock          Int?
+  active         Boolean      @default(true)
+  createdAt      DateTime     @default(now()) @db.Timestamptz(6)
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  redemptions    StoreRedemption[]
+
+  @@index([organizationId, active])
+}
+
+model StoreRedemption {
+  id             String                @id @default(uuid()) @db.Uuid
+  organizationId String                @db.Uuid
+  memberId       String                @db.Uuid
+  itemId         String                @db.Uuid
+  costPoints     Int
+  status         StoreRedemptionStatus @default(REQUESTED)
+  createdAt      DateTime              @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime              @updatedAt @db.Timestamptz(6)
+  organization   Organization          @relation(fields: [organizationId], references: [id])
+  member         Member                @relation(fields: [memberId], references: [id])
+  item           StoreItem             @relation(fields: [itemId], references: [id])
+
+  @@index([organizationId, status, createdAt(sort: Desc)])
+}
+
+model TvDisplay {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  name           String
+  pairingCode    String
+  config         Json         @default("{}")
+  lastSeenAt     DateTime?    @db.Timestamptz(6)
+  revokedAt      DateTime?    @db.Timestamptz(6)
+  createdAt      DateTime     @default(now()) @db.Timestamptz(6)
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  @@unique([organizationId, pairingCode])
+}
+
+model MemberAccessToken {
+  id             String    @id @default(uuid()) @db.Uuid
+  organizationId String    @db.Uuid
+  memberId       String    @db.Uuid
+  tokenHash      String
+  revokedAt      DateTime? @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(6)
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  member         Member    @relation(fields: [memberId], references: [id])
+
+  @@unique([tokenHash])
+  @@index([organizationId, memberId])
 }
 
 generator erd {

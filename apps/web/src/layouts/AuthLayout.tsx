@@ -12,19 +12,19 @@ export function AuthLayout({
 }) {
   const { t, i18n } = useTranslation();
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-chrome px-4 py-10 text-chrome-ink">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-paper px-4 py-10 text-ink">
       <div className="flex flex-col items-center text-center">
         <Emblem className="mb-3 size-12" />
-        <p className="text-3xl font-semibold">{t('appName')}</p>
-        <p className="mt-1 text-sm text-chrome-muted">{t('tagline')}</p>
+        <p className="font-brand text-3xl font-semibold">{t('appName')}</p>
+        <p className="mt-1 text-sm text-muted">{t('tagline')}</p>
       </div>
-      <main className="w-full max-w-md rounded-2xl border-t-4 border-gold bg-surface p-6 text-ink shadow-lg shadow-chrome-deep/40">
+      <main className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-ink shadow-sm">
         <h1 className="mb-5 text-xl font-semibold">{title}</h1>
         {children}
       </main>
       <Button
         variant="ghost"
-        className="border-white/20 bg-transparent text-chrome-ink hover:bg-white/10"
+        className="text-muted hover:bg-surface"
         onClick={() =>
           void i18n.changeLanguage(i18n.language === 'ar' ? 'en' : 'ar')
         }

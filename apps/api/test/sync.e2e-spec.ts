@@ -370,6 +370,24 @@ describe('Class mode and offline sync (S3, e2e)', () => {
       });
     });
 
+    it('re-marks present after absent when points are on', async () => {
+      await prisma.organization.update({
+        where: { id: orgs.demo.id },
+        data: { settings: { pointsEnabled: true } },
+      });
+      const enrollmentId = students[1].enrollmentId;
+      await sync(teacher, [mark(enrollmentId, 'PRESENT')]).expect(200);
+      await sync(teacher, [mark(enrollmentId, 'ABSENT')]).expect(200);
+      const again = await sync(teacher, [mark(enrollmentId, 'PRESENT')]).expect(
+        200,
+      );
+      expect(again.body.results[0].status).toBe('applied');
+      const row = await prisma.attendance.findFirstOrThrow({
+        where: { sessionId, enrollmentId },
+      });
+      expect(row.status).toBe('PRESENT');
+    });
+
     it('distrusts a device clock a day off: clamped and flagged', async () => {
       const yesterday = new Date(Date.now() - 26 * 3600_000).toISOString();
       const res = await sync(teacher, [

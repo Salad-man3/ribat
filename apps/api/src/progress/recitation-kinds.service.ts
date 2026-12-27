@@ -56,10 +56,11 @@ export class RecitationKindsService {
       where: { id: kindId },
     });
     if (!existing) throw notFound('Recitation kind');
-    const row = await db.recitationKind.update({
+    const [row] = await db.recitationKind.updateManyAndReturn({
       where: { id: kindId },
       data: { active: false, archivedAt: new Date() },
     });
+    if (!row) throw notFound('Recitation kind');
     await this.audit.record(audit, {
       action: 'recitation_kind.archived',
       entityType: 'recitation_kind',

@@ -33,9 +33,12 @@ import {
 } from '../components/ui/form';
 import { useActiveMembership } from '../hooks/use-me';
 import { setupWhatsappChatUrl } from '../lib/whatsapp-setup';
+import { WhatsappShareDialog } from '../components/WhatsappShareDialog';
 import { MemberTagsSection } from '../components/MemberTagsSection';
 import { MemberHifzSection } from '../components/MemberHifzSection';
 import { MemberHalaqatOverview } from '../components/MemberHalaqatOverview';
+import { MemberMemorizationPlan } from '../components/MemberMemorizationPlan';
+import { MemberPhotoSection } from '../components/MemberPhotoSection';
 import { AttendanceHeatmap } from '../components/AttendanceHeatmap';
 import { NotFoundPage } from './NotFoundPage';
 import { useCalendar, useFormatDates } from '../lib/calendar';
@@ -51,8 +54,9 @@ export function MemberDetailPage() {
   const { can } = useActiveMembership();
   const [editing, setEditing] = useState(false);
   const [confirmArchive, setConfirmArchive] = useState(false);
-  type MemberTab = 'hifz' | 'attendance' | 'family' | 'notes' | 'access';
-  const [tab, setTab] = useState<MemberTab>('hifz');
+  type MemberTab =
+    'overview' | 'hifz' | 'attendance' | 'plan' | 'family' | 'notes' | 'access';
+  const [tab, setTab] = useState<MemberTab>('overview');
 
   const member = useQuery({
     queryKey: ['member', id],
@@ -108,8 +112,10 @@ export function MemberDetailPage() {
   const memberTabs: { value: MemberTab; label: string }[] = [
     ...(can('members.manage')
       ? [
+          { value: 'overview' as const, label: t('members.tabOverview') },
           { value: 'hifz' as const, label: t('members.tabHifz') },
           { value: 'attendance' as const, label: t('members.tabAttendance') },
+          { value: 'plan' as const, label: t('members.tabPlan') },
         ]
       : []),
     { value: 'family', label: t('members.tabFamily') },
@@ -186,6 +192,7 @@ export function MemberDetailPage() {
       )}
 
       <MemberHalaqatOverview memberId={id} />
+      <MemberPhotoSection memberId={id} />
 
       {memberTabs.length > 1 ? (
         <Segmented
@@ -196,6 +203,16 @@ export function MemberDetailPage() {
         />
       ) : null}
 
+      {activeTab === 'overview' && can('members.manage') ? (
+        <Card title={t('members.tabOverview')}>
+          <p className="text-sm text-muted">{t('memberOverview.studying')}</p>
+        </Card>
+      ) : null}
+      {activeTab === 'plan' && can('members.manage') ? (
+        <Card title={t('members.tabPlan')}>
+          <MemberMemorizationPlan memberId={id} />
+        </Card>
+      ) : null}
       {activeTab === 'hifz' && can('members.manage') ? (
         <div className="grid gap-6">
           <MemberTagsSection member={data} />
@@ -349,6 +366,17 @@ function GuardiansSection({
               <Badge>{t(`guardians.relation.${link.relation}`)}</Badge>
               {link.isPrimary ? (
                 <Badge tone="accent">{t('guardians.primary')}</Badge>
+              ) : null}
+              {link.isPrimary ? (
+                <WhatsappShareDialog
+                  phone={
+                    candidates.find((m) => m.id === link.guardianMemberId)
+                      ?.phone
+                  }
+                  defaultText={t('guardians.whatsappProgress', {
+                    child: nameOf(memberId),
+                  })}
+                />
               ) : null}
               <button
                 type="button"
@@ -626,7 +654,6 @@ function AccessSection({ member }: { member: MemberResponse }) {
   const existing = memberships.data?.find((m) => m.memberId === member.id);
   const [role, setRole] = useState<AssignableRole>('MEMBER');
   const [issued, setIssued] = useState<SetupCodeResponse | null>(null);
-
   const submit = useMutation({
     mutationFn: () =>
       apiFetch<SetupCodeResponse>(
@@ -651,7 +678,7 @@ function AccessSection({ member }: { member: MemberResponse }) {
           override: orgSettings.data?.whatsappSetupTemplate,
           phone: member.phone,
           mosqueName: membership.organizationName,
-          setupUrl: `${window.location.origin}/setup`,
+          setupUrl: `${window.location.origin}/setup/password`,
           code: issued.setupCode,
           expires: formatDateTime(
             issued.expiresAt,
@@ -728,10 +755,16 @@ function AccessSection({ member }: { member: MemberResponse }) {
               </select>
             </Field>
           ) : null}
-          <div>
+          <div className="flex flex-wrap gap-2">
             <Button type="submit" disabled={submit.isPending}>
               {existing ? t('access.resetCode') : t('access.grant')}
             </Button>
+            <NavButton
+              to={`/staff/members/${member.id}/id-card`}
+              className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-accent"
+            >
+              {t('access.issueIdCard')}
+            </NavButton>
           </div>
           {submit.isError ? <ErrorText error={submit.error} /> : null}
         </form>

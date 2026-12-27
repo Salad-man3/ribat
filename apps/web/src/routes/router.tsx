@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import { AppShell } from '../layouts/AppShell';
 import { ClassSessionPage } from '../pages/ClassSessionPage';
 import { HifzLogPage } from '../pages/HifzLogPage';
@@ -35,6 +35,14 @@ import { DoroosPage } from '../pages/DoroosPage';
 import { DoroosDetailPage } from '../pages/DoroosDetailPage';
 import { StaffCalendarPage } from '../pages/StaffCalendarPage';
 import { ReportCardDetailPage } from '../pages/ReportCardDetailPage';
+import { StaffDecisionsPage } from '../pages/StaffDecisionsPage';
+import { StaffAlertsPage } from '../pages/StaffAlertsPage';
+import { StaffPlansPage } from '../pages/StaffPlansPage';
+import { StaffMotivationPage } from '../pages/StaffMotivationPage';
+import { StaffTeamPage } from '../pages/StaffTeamPage';
+import { TvDisplayPage } from '../pages/TvDisplayPage';
+import { MemberIdCardPage } from '../pages/MemberIdCardPage';
+import { ClassModeRoute } from './ClassModeRoute';
 import { ProtectedRoute, RoleHomeRedirect } from './ProtectedRoute';
 
 export const router = createBrowserRouter([
@@ -42,9 +50,11 @@ export const router = createBrowserRouter([
     errorElement: <RouteErrorPage />,
     children: [
       { path: '/login', element: <LoginPage /> },
+      { path: '/setup', element: <Navigate to="/setup/password" replace /> },
       { path: '/setup/password', element: <PasswordSetupPage /> },
       { path: '/setup/organization', element: <SetupOrganizationPage /> },
       { path: '/join/:slug', element: <JoinApplicationPage /> },
+      { path: '/tv/:code', element: <TvDisplayPage /> },
       {
         element: <AppShell />,
         children: [
@@ -54,6 +64,7 @@ export const router = createBrowserRouter([
               {
                 // Outside ProtectedRoute: class mode opens from the cached kit with no network (SYNC-14).
                 path: 'teach',
+                element: <ClassModeRoute />,
                 children: [
                   { index: true, element: <TodayPage /> },
                   { path: ':id', element: <ClassSessionPage /> },
@@ -66,6 +77,14 @@ export const router = createBrowserRouter([
                 children: [
                   { index: true, element: <RoleHomeRedirect /> },
                   { path: 'staff', element: <StaffHomePage /> },
+                  { path: 'staff/decisions', element: <StaffDecisionsPage /> },
+                  { path: 'staff/alerts', element: <StaffAlertsPage /> },
+                  { path: 'staff/plans', element: <StaffPlansPage /> },
+                  {
+                    path: 'staff/motivation',
+                    element: <StaffMotivationPage />,
+                  },
+                  { path: 'staff/team', element: <StaffTeamPage /> },
                   { path: 'staff/placement', element: <StaffPlacementPage /> },
                   { path: 'staff/members', element: <StaffMembersPage /> },
                   {
@@ -73,6 +92,10 @@ export const router = createBrowserRouter([
                     element: <StaffAccountManagementPage />,
                   },
                   { path: 'staff/members/:id', element: <MemberDetailPage /> },
+                  {
+                    path: 'staff/members/:id/id-card',
+                    element: <MemberIdCardPage />,
+                  },
                   { path: 'staff/roles', element: <RolesPage /> },
                   { path: 'staff/courses', element: <CoursesPage /> },
                   {

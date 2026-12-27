@@ -11,7 +11,7 @@ describe('phoneTabsFromNav', () => {
     const tabs = phoneTabsFromNav(entries);
     expect(tabs.map((t) => t.matchPrefix)).toEqual([
       '/staff',
-      '/staff/members',
+      '/staff/decisions',
       '/staff/courses',
       '/staff/organization',
     ]);

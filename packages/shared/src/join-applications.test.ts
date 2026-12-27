@@ -37,4 +37,16 @@ describe('join applications', () => {
     });
     assert.equal(parsed.success, true);
   });
+
+  it('rejects an impossible student birth date', () => {
+    const parsed = CreateStudentJoinApplicationSchema.safeParse({
+      kind: 'STUDENT',
+      phone: '+963999123456',
+      firstName: 'A',
+      fatherName: 'B',
+      familyName: 'C',
+      birthDate: '0222-02-22',
+    });
+    assert.equal(parsed.success, false);
+  });
 });

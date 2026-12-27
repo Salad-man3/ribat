@@ -11,8 +11,7 @@
   /* Naskh in the mushaf tradition for titles; Kufic, as in mosque inscriptions, for the name. */
   --font-display: 'Amiri', 'IBM Plex Sans Arabic', serif;
   --font-brand: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
-  /* Islamic green: deep emerald chrome (sidebar, sign-in), light green-tinted
-     paper for the work itself, gold only for the emblem and active marks. */
+  /* Fallback tokens before theme-boot runs (calm is the default theme). */
   --color-paper: #f1f6f2;
   --color-surface: #ffffff;
   --color-ink: #0f2a1e;
@@ -55,6 +54,34 @@
   --color-danger: #a1392a;
   --color-danger-soft: #f7e6e2;
   color-scheme: light;
+}
+
+/* Default product shell: deep sidebar, tinted page, white cards, no ornament. */
+[data-theme='calm'] {
+  --color-paper: #e8efed;
+  --color-surface: #ffffff;
+  --color-ink: #14231f;
+  --color-muted: #4a5d57;
+  --color-line: #c5d3ce;
+  --color-accent: #0f766e;
+  --color-accent-strong: #0b534d;
+  --color-accent-soft: #d3ebe6;
+  --color-accent-ink: #ffffff;
+  --color-chrome: #123f3b;
+  --color-chrome-deep: #0b2d2a;
+  --color-chrome-ink: #ffffff;
+  --color-chrome-muted: #b5d0ca;
+  --color-gold: #d9a441;
+  --color-pattern: #123f3b;
+  --color-danger: #b42318;
+  --color-danger-soft: #fce8e6;
+  color-scheme: light;
+}
+
+[data-theme='calm'] .chrome-lattice::before,
+[data-theme='calm'] .chrome-lattice::after,
+[data-theme='calm'] .frieze-y {
+  display: none;
 }
 
 /* Prophet's Mosque: dome green, marble white, brass. */

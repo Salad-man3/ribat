@@ -1,4 +1,11 @@
-import { Controller, Get, Param, ParseUUIDPipe, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Header,
+  Param,
+  ParseUUIDPipe,
+  Query,
+} from '@nestjs/common';
 import {
   StatsDashboardQuerySchema,
   type StatsDashboardQuery,
@@ -23,6 +30,18 @@ export class StatsController {
     query: StatsDashboardQuery,
   ) {
     return this.stats.dashboard(org, query);
+  }
+
+  @Get('dashboard/export.csv')
+  @OrgRoute('courses.manage')
+  @Header('Content-Type', 'text/csv; charset=utf-8')
+  @Header('Content-Disposition', 'attachment; filename="ribat-report.csv"')
+  dashboardCsv(
+    @CurrentOrg() org: OrgContext,
+    @Query(createZodValidationPipe(StatsDashboardQuerySchema))
+    query: StatsDashboardQuery,
+  ) {
+    return this.stats.dashboardCsv(org, query);
   }
 
   @Get('courses/:id')

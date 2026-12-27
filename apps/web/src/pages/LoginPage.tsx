@@ -10,15 +10,18 @@ import { ErrorText, Field, inputClass } from '../components/ui/form';
 import { useMe } from '../hooks/use-me';
 import { AuthLayout } from '../layouts/AuthLayout';
 
-/** Fictional accounts from apps/api/prisma/seed.ts. Shown only in demo builds. */
+/** Fictional accounts from apps/api/prisma/seed.ts. Vite dev and VITE_DEMO only. */
 const DEMO_PASSWORD = 'demo-ribat-2026';
 const DEMO_LOGINS = [
-  { role: 'SHEIKH', phone: '+963999001001' },
-  { role: 'ORG_ADMIN', phone: '+963999001010' },
-  { role: 'MEMBER', phone: '+963999001030' },
-  { role: 'GUARDIAN', phone: '+963999001050' },
-  { role: 'otherOrg', phone: '+963999002001' },
+  { label: 'roles.SHEIKH', phone: '+963999001001' },
+  { label: 'roles.ORG_ADMIN', phone: '+963999001010' },
+  { label: 'auth.seedTeacher', phone: '+963999001030' },
+  { label: 'auth.seedStudent', phone: '+963999001040' },
+  { label: 'roles.GUARDIAN', phone: '+963999001050' },
+  { label: 'auth.demoOtherOrg', phone: '+963999002001' },
 ] as const;
+const SHOW_SEED_LOGINS =
+  import.meta.env.DEV || import.meta.env.VITE_DEMO === 'true';
 
 export function LoginPage() {
   const { t } = useTranslation();
@@ -87,7 +90,7 @@ export function LoginPage() {
         </NavButton>
       </form>
 
-      {import.meta.env.VITE_DEMO === 'true' ? (
+      {SHOW_SEED_LOGINS ? (
         <div className="mt-6 border-t border-line pt-5">
           <p className="text-sm font-medium">{t('auth.demoTitle')}</p>
           <p className="mt-1 text-xs text-muted">{t('auth.demoHint')}</p>
@@ -105,11 +108,7 @@ export function LoginPage() {
                   })
                 }
               >
-                <span>
-                  {account.role === 'otherOrg'
-                    ? t('auth.demoOtherOrg')
-                    : t(`roles.${account.role}`)}
-                </span>
+                <span>{t(account.label)}</span>
                 <span dir="ltr" className="font-mono text-xs text-muted">
                   {account.phone}
                 </span>
