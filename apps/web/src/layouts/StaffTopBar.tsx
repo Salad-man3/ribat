@@ -19,8 +19,7 @@ export function StaffTopBar({ unread }: { unread: number }) {
   });
   const decisions = useQuery({
     queryKey: ['staff-decisions'],
-    queryFn: () =>
-      apiFetch<StaffDecisionItem[]>('/api/v1/staff/decisions'),
+    queryFn: () => apiFetch<StaffDecisionItem[]>('/api/v1/staff/decisions'),
     enabled: can('memberships.manage'),
   });
   const pending = decisions.data?.length ?? 0;

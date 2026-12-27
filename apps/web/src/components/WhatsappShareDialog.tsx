@@ -22,7 +22,10 @@ export function WhatsappShareDialog({
       </Button>
       {open ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-4 md:items-center">
-          <Card className="w-full max-w-md shadow-lg" title={t('whatsapp.previewTitle')}>
+          <Card
+            className="w-full max-w-md shadow-lg"
+            title={t('whatsapp.previewTitle')}
+          >
             <Field label={t('whatsapp.previewBody')}>
               <textarea
                 className={inputClass}
@@ -41,7 +44,11 @@ export function WhatsappShareDialog({
               >
                 {t('whatsapp.open')}
               </Button>
-              <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setOpen(false)}
+              >
                 {t('common.cancel')}
               </Button>
             </div>

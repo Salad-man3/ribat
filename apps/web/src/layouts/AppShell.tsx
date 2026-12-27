@@ -68,8 +68,16 @@ function NavEntries({
           activeClassName={navLinkClass(true, quiet)}
           inactiveClassName={navLinkClass(false, quiet)}
         >
-          <span className={cn('inline-flex items-center gap-2', collapsed && 'gap-0')}>
-            <span className="inline-flex w-5 shrink-0 justify-center text-base opacity-80" aria-hidden>
+          <span
+            className={cn(
+              'inline-flex items-center gap-2',
+              collapsed && 'gap-0',
+            )}
+          >
+            <span
+              className="inline-flex w-5 shrink-0 justify-center text-base opacity-80"
+              aria-hidden
+            >
               {navIconFor(entry.label)}
             </span>
             <span className={cn(collapsed && 'sr-only')}>{t(entry.label)}</span>
@@ -105,8 +113,16 @@ function NavEntries({
             collapsed && 'justify-center px-2',
           )}
         >
-          <span className={cn('inline-flex items-center gap-2', collapsed && 'gap-0')}>
-            <span className="inline-flex w-5 justify-center text-base opacity-80" aria-hidden>
+          <span
+            className={cn(
+              'inline-flex items-center gap-2',
+              collapsed && 'gap-0',
+            )}
+          >
+            <span
+              className="inline-flex w-5 justify-center text-base opacity-80"
+              aria-hidden
+            >
               {navIconFor(entry.label)}
             </span>
             <span className={cn(collapsed && 'sr-only')}>{t(entry.label)}</span>
@@ -303,65 +319,76 @@ export function AppShell() {
 
   return (
     <ProgramFilterProvider>
-    <div
-      className={cn(
-        'min-h-dvh md:grid',
-        sidebarCollapsed ? 'md:grid-cols-[4.5rem_1fr]' : 'md:grid-cols-[16.25rem_1fr]',
-      )}
-    >
-      <aside className="chrome-lattice relative hidden border-e border-line bg-chrome text-chrome-ink shadow-sm md:sticky md:top-0 md:flex md:h-dvh md:flex-col">
-        <div aria-hidden className="frieze-y absolute inset-y-0 end-0" />
-        <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-3 [scrollbar-gutter:stable]">
-          <div className={cn('flex items-center gap-3', sidebarCollapsed && 'justify-center')}>
-            <Emblem className="size-8 shrink-0" />
+      <div
+        className={cn(
+          'min-h-dvh md:grid',
+          sidebarCollapsed
+            ? 'md:grid-cols-[4.5rem_1fr]'
+            : 'md:grid-cols-[16.25rem_1fr]',
+        )}
+      >
+        <aside className="chrome-lattice relative hidden border-e border-line bg-chrome text-chrome-ink shadow-sm md:sticky md:top-0 md:flex md:h-dvh md:flex-col">
+          <div aria-hidden className="frieze-y absolute inset-y-0 end-0" />
+          <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-3 [scrollbar-gutter:stable]">
+            <div
+              className={cn(
+                'flex items-center gap-3',
+                sidebarCollapsed && 'justify-center',
+              )}
+            >
+              <Emblem className="size-8 shrink-0" />
+              <div className={cn(sidebarCollapsed && 'sr-only')}>
+                <p className="font-brand text-2xl font-semibold">
+                  {t('appName')}
+                </p>
+                <p className="mt-0.5 text-sm text-chrome-muted">
+                  {membership?.organizationName}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              className="hidden min-h-9 rounded-lg border border-white/20 bg-white/5 text-xs font-semibold text-chrome-ink hover:bg-white/15 md:block"
+              aria-expanded={!sidebarCollapsed}
+            >
+              {sidebarCollapsed ? '»' : '«'}
+            </button>
+            <SidebarNav {...navBlock} collapsed={sidebarCollapsed} />
             <div className={cn(sidebarCollapsed && 'sr-only')}>
-              <p className="font-brand text-2xl font-semibold">{t('appName')}</p>
-              <p className="mt-0.5 text-sm text-chrome-muted">
-                {membership?.organizationName}
-              </p>
+              <ShellAccount {...accountProps} />
             </div>
           </div>
-          <button
-            type="button"
-            onClick={toggleSidebar}
-            className="hidden min-h-9 rounded-lg border border-white/20 bg-white/5 text-xs font-semibold text-chrome-ink hover:bg-white/15 md:block"
-            aria-expanded={!sidebarCollapsed}
+        </aside>
+
+        <PhoneChrome
+          nav={nav}
+          navBlock={navBlock}
+          tabs={phoneTabs}
+          unread={unread}
+          drawerOpen={drawerOpen}
+          setDrawerOpen={setDrawerOpen}
+          drawerAccount={<ShellAccount {...accountProps} />}
+        />
+
+        <div className="flex min-h-dvh min-w-0 flex-col bg-paper">
+          {membership &&
+          activeView !== 'MEMBER' &&
+          membership.role !== 'GUARDIAN' ? (
+            <StaffTopBar unread={unread} />
+          ) : null}
+          <main
+            className={cn(
+              'w-full flex-1 px-4 py-6 md:px-8 md:py-8',
+              phoneTabs.length
+                ? 'max-md:pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))]'
+                : 'max-md:pb-6',
+            )}
           >
-            {sidebarCollapsed ? '»' : '«'}
-          </button>
-          <SidebarNav {...navBlock} collapsed={sidebarCollapsed} />
-          <div className={cn(sidebarCollapsed && 'sr-only')}>
-            <ShellAccount {...accountProps} />
-          </div>
+            <Outlet />
+          </main>
         </div>
-      </aside>
-
-      <PhoneChrome
-        nav={nav}
-        navBlock={navBlock}
-        tabs={phoneTabs}
-        unread={unread}
-        drawerOpen={drawerOpen}
-        setDrawerOpen={setDrawerOpen}
-        drawerAccount={<ShellAccount {...accountProps} />}
-      />
-
-      <div className="flex min-h-dvh min-w-0 flex-col bg-paper">
-        {membership && activeView !== 'MEMBER' && membership.role !== 'GUARDIAN' ? (
-          <StaffTopBar unread={unread} />
-        ) : null}
-        <main
-          className={cn(
-            'w-full flex-1 px-4 py-6 md:px-8 md:py-8',
-            phoneTabs.length
-              ? 'max-md:pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))]'
-              : 'max-md:pb-6',
-          )}
-        >
-          <Outlet />
-        </main>
       </div>
-    </div>
     </ProgramFilterProvider>
   );
 }

@@ -1,8 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type {
-  MemberPointsBalance,
-  StoreItemResponse,
-} from '@ribat/shared';
+import type { MemberPointsBalance, StoreItemResponse } from '@ribat/shared';
 import { Button } from '../../components/ui/button';
 import { Card, Field, inputClass } from '../../components/ui/form';
 
@@ -25,7 +22,9 @@ export function MotivationPointsPanel({
     <Card title={t('motivation.points')}>
       <p className="text-sm text-muted">{t('motivation.pointsHint')}</p>
       <Button type="button" className="mt-3" onClick={onTogglePoints}>
-        {pointsEnabled ? t('motivation.disablePoints') : t('motivation.enablePoints')}
+        {pointsEnabled
+          ? t('motivation.disablePoints')
+          : t('motivation.enablePoints')}
       </Button>
       <Field label={t('motivation.lookupMember')} className="mt-4">
         <input

@@ -17,7 +17,9 @@ export class MemberPhotosService {
   constructor(private readonly prisma: PrismaService) {}
 
   private baseDir(): string {
-    return process.env.RIBAT_UPLOAD_DIR?.trim() || join(process.cwd(), 'uploads');
+    return (
+      process.env.RIBAT_UPLOAD_DIR?.trim() || join(process.cwd(), 'uploads')
+    );
   }
 
   private async ensurePhotosAllowed(org: OrgContext) {

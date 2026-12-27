@@ -31,7 +31,11 @@ function SessionCard({
   overlaps: boolean;
 }) {
   const { t, i18n } = useTranslation();
-  const fullTime = formatTimeRange(session.startsAt, session.endsAt, i18n.language);
+  const fullTime = formatTimeRange(
+    session.startsAt,
+    session.endsAt,
+    i18n.language,
+  );
   const shortTime = formatTimeRangeShort(session.startsAt, session.endsAt);
   return (
     <NavButton
@@ -45,7 +49,10 @@ function SessionCard({
         </svg>
         <span className="min-w-0" title={fullTime}>
           <span className="@6xl:hidden">{fullTime}</span>
-          <span className="hidden whitespace-nowrap tabular-nums @6xl:inline" dir="ltr">
+          <span
+            className="hidden whitespace-nowrap tabular-nums @6xl:inline"
+            dir="ltr"
+          >
             {shortTime}
           </span>
         </span>
@@ -123,7 +130,10 @@ export function WeekSchedule({
                   {t(`schedule.weekdays.${weekday}`)}
                 </span>
                 <span
-                  className={cn('text-xs tabular-nums', !isToday && 'text-muted')}
+                  className={cn(
+                    'text-xs tabular-nums',
+                    !isToday && 'text-muted',
+                  )}
                 >
                   {formatGregorianNumeric(date)}
                 </span>

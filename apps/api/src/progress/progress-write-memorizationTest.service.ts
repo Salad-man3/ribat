@@ -122,5 +122,4 @@ export class ProgressWriteMemorizationTestService {
   // -------------------------------------------------------------------------
   // memorization.log — append-only, ranges → pages (ADR-0005)
   // -------------------------------------------------------------------------
-
 }

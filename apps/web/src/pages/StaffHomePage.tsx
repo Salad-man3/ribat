@@ -17,7 +17,12 @@ import type {
 } from '@ribat/shared';
 import { apiFetch } from '../api/api-fetch';
 import { useMembers } from '../api/members';
-import { Card, ErrorText, FilterChips, PageHeader } from '../components/ui/form';
+import {
+  Card,
+  ErrorText,
+  FilterChips,
+  PageHeader,
+} from '../components/ui/form';
 import { Skeleton } from '../components/ui/skeleton';
 import { useActiveMembership } from '../hooks/use-me';
 import { addDays, today, weekBoundsSaturdayFirst } from '../lib/domain';
@@ -57,8 +62,7 @@ export function StaffHomePage() {
   });
   const decisions = useQuery({
     queryKey: ['staff-decisions'],
-    queryFn: () =>
-      apiFetch<StaffDecisionItem[]>('/api/v1/staff/decisions'),
+    queryFn: () => apiFetch<StaffDecisionItem[]>('/api/v1/staff/decisions'),
     enabled: can('memberships.manage'),
   });
   const pendingJoin = useQuery({

@@ -10,12 +10,8 @@ export const StaffDecisionItemSchema = z.object({
 export type StaffDecisionItem = z.infer<typeof StaffDecisionItemSchema>;
 
 export const StaffSearchResultSchema = z.object({
-  members: z.array(
-    z.object({ id: uuid, name: z.string(), href: z.string() }),
-  ),
-  courses: z.array(
-    z.object({ id: uuid, name: z.string(), href: z.string() }),
-  ),
+  members: z.array(z.object({ id: uuid, name: z.string(), href: z.string() })),
+  courses: z.array(z.object({ id: uuid, name: z.string(), href: z.string() })),
 });
 export type StaffSearchResult = z.infer<typeof StaffSearchResultSchema>;
 

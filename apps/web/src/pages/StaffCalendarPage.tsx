@@ -12,11 +12,7 @@ import {
   inputClass,
 } from '../components/ui/form';
 import { Skeleton } from '../components/ui/skeleton';
-import {
-  addDays,
-  weekBoundsSaturdayFirst,
-  today,
-} from '../lib/domain';
+import { addDays, weekBoundsSaturdayFirst, today } from '../lib/domain';
 
 export function StaffCalendarPage() {
   const { t } = useTranslation();
@@ -79,7 +75,12 @@ export function StaffCalendarPage() {
         {sessions.isError ? (
           <ErrorText error={sessions.error} />
         ) : sessions.data ? (
-          <WeekSchedule from={from} today={today()} sessions={rows} markOverlaps />
+          <WeekSchedule
+            from={from}
+            today={today()}
+            sessions={rows}
+            markOverlaps
+          />
         ) : (
           <Skeleton className="h-64" />
         )}

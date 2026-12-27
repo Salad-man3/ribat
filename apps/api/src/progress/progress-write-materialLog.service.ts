@@ -26,7 +26,11 @@ export class ProgressWriteMaterialLogService {
     key: string,
   ): Promise<(tx: OrgTx) => Promise<Applied>> {
     const loggedBy = this.support.teacherMemberId(w.org);
-    const { session, scope } = await this.support.writableSession(w, p.sessionId, at);
+    const { session, scope } = await this.support.writableSession(
+      w,
+      p.sessionId,
+      at,
+    );
     await this.support.assertCourseMaterial(w, session.courseId, p.materialId);
     const db = this.support.prisma.forOrganization(w.org.organizationId);
     const material = await this.support.material(w, p.materialId);

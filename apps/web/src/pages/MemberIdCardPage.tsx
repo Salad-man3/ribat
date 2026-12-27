@@ -92,7 +92,11 @@ export function MemberIdCardPage() {
               >
                 {t('members.idCardRevoke')}
               </Button>
-              <Button type="button" variant="ghost" onClick={() => window.print()}>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => window.print()}
+              >
                 {t('members.idCardPrint')}
               </Button>
             </>

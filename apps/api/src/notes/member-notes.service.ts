@@ -55,7 +55,9 @@ export class MemberNotesService {
           ...(canReadAll || !org.memberId
             ? {}
             : { authorMemberId: org.memberId }),
-          ...(org.role === 'SHEIKH' ? {} : { visibility: { not: 'SHEIKH_ONLY' } }),
+          ...(org.role === 'SHEIKH'
+            ? {}
+            : { visibility: { not: 'SHEIKH_ONLY' } }),
         },
         orderBy: { createdAt: 'desc' },
       });

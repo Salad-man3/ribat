@@ -29,9 +29,7 @@ export function AlertRulesList({
             <Button
               type="button"
               variant={rule.enabled ? 'primary' : 'ghost'}
-              onClick={() =>
-                onToggle(rule.kind, { enabled: !rule.enabled })
-              }
+              onClick={() => onToggle(rule.kind, { enabled: !rule.enabled })}
             >
               {rule.enabled ? t('alerts.on') : t('alerts.off')}
             </Button>

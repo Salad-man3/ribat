@@ -67,9 +67,11 @@ export function DataTable<T>({
       if (typeof av === 'number' && typeof bv === 'number') {
         return (av - bv) * dir;
       }
-      return String(av).localeCompare(String(bv), undefined, {
-        numeric: true,
-      }) * dir;
+      return (
+        String(av).localeCompare(String(bv), undefined, {
+          numeric: true,
+        }) * dir
+      );
     });
   }, [rows, columns, sortKey, sortDir]);
 

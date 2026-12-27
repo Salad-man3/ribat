@@ -92,9 +92,7 @@ export function StaffMotivationPage() {
       {tab === 'points' ? (
         <MotivationPointsPanel
           pointsEnabled={org.data?.pointsEnabled}
-          onTogglePoints={() =>
-            togglePoints.mutate(!org.data?.pointsEnabled)
-          }
+          onTogglePoints={() => togglePoints.mutate(!org.data?.pointsEnabled)}
           memberId={memberId}
           onMemberIdChange={setMemberId}
           balance={balance.data}

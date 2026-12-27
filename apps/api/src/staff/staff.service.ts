@@ -2,7 +2,12 @@ import { Injectable } from '@nestjs/common';
 import type { StaffDecisionItem, StaffSearchResult } from '@ribat/shared';
 import { attendanceRateFromCounters } from '@ribat/shared';
 import type { OrgContext } from '../auth/org-context.guard';
-import { addDays, dateIn, fromDateString, toDateString } from '../common/zoned-time';
+import {
+  addDays,
+  dateIn,
+  fromDateString,
+  toDateString,
+} from '../common/zoned-time';
 import { memberName } from '../courses/course.mapper';
 import { PrismaService } from '../prisma/prisma.service';
 import { StatsService } from '../stats/stats.service';
@@ -109,8 +114,7 @@ export class StaffService {
         endsAt: row.endsAt.toISOString(),
         rosterCount,
         attendanceCount,
-        recordingComplete:
-          rosterCount > 0 && attendanceCount >= rosterCount,
+        recordingComplete: rosterCount > 0 && attendanceCount >= rosterCount,
       };
     });
 

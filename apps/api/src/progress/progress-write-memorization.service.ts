@@ -145,5 +145,4 @@ export class ProgressWriteMemorizationService {
       return { status: 'applied', entityId: row.id };
     };
   }
-
 }

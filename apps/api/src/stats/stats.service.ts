@@ -257,7 +257,10 @@ export class StatsService {
     };
   }
 
-  async dashboardCsv(org: OrgContext, query: StatsDashboardQuery): Promise<string> {
+  async dashboardCsv(
+    org: OrgContext,
+    query: StatsDashboardQuery,
+  ): Promise<string> {
     const data = await this.dashboard(org, query);
     const lines = [
       'section,name,value',
@@ -267,9 +270,7 @@ export class StatsService {
       `mosque,pages_memorized,${data.mosque.pagesMemorized}`,
     ];
     for (const c of data.courses) {
-      lines.push(
-        `course,${csvCell(c.courseName)},${c.attendanceRate ?? ''}`,
-      );
+      lines.push(`course,${csvCell(c.courseName)},${c.attendanceRate ?? ''}`);
     }
     for (const row of data.fallingBehind) {
       lines.push(`member,${csvCell(row.memberName)},${row.attendanceRate}`);

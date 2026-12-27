@@ -3,7 +3,12 @@ import type { Member } from '@prisma/client';
 import type { ClassKit } from '@ribat/shared';
 import { hifzMapFromData } from './hifz-map';
 import type { OrgContext } from '../auth/org-context.guard';
-import { addDays, dateIn, fromDateString, toDateString } from '../common/zoned-time';
+import {
+  addDays,
+  dateIn,
+  fromDateString,
+  toDateString,
+} from '../common/zoned-time';
 import { memberName } from '../courses/course.mapper';
 import { PrismaService } from '../prisma/prisma.service';
 import { ClassScopeService } from './class-scope.service';

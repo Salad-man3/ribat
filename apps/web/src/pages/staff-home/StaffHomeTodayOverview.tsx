@@ -1,5 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import type { JoinApplicationResponse, StaffTodayOverview } from '@ribat/shared';
+import type {
+  JoinApplicationResponse,
+  StaffTodayOverview,
+} from '@ribat/shared';
 import { NavButton } from '../../components/ui/nav-button';
 import { Card } from '../../components/ui/form';
 import { Skeleton } from '../../components/ui/skeleton';
@@ -40,16 +43,18 @@ export function StaffHomeTodayOverview({
                 count: todayOverview.memorizationLogCount,
               })}
               empty={t('staff.todayMemorizationEmpty')}
-              rows={todayOverview.memorizationLogs.slice(0, 8).map((row, i) => ({
-                key: `${row.memberId}-${i}`,
-                memberId: row.memberId,
-                name: row.memberName,
-                detail: row.courseName,
-                badge: t('staff.todayPages', {
-                  from: row.pageFrom,
-                  to: row.pageTo,
-                }),
-              }))}
+              rows={todayOverview.memorizationLogs
+                .slice(0, 8)
+                .map((row, i) => ({
+                  key: `${row.memberId}-${i}`,
+                  memberId: row.memberId,
+                  name: row.memberName,
+                  detail: row.courseName,
+                  badge: t('staff.todayPages', {
+                    from: row.pageFrom,
+                    to: row.pageTo,
+                  }),
+                }))}
             />
           </div>
           {canReviewJoin && (pendingJoin?.length ?? 0) > 0 ? (

@@ -213,7 +213,6 @@ export class ProgressWriterService {
     }
   }
 
-
   // Online only: voids and tests
   // -------------------------------------------------------------------------
 

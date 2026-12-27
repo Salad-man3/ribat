@@ -254,7 +254,10 @@ export class MembersController {
 
   @Get(':id/photo/url')
   @OrgRoute('members.manage')
-  photoUrl(@CurrentOrg() org: OrgContext, @Param('id', ParseUUIDPipe) id: string) {
+  photoUrl(
+    @CurrentOrg() org: OrgContext,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
     return this.memberPhotos.openUrl(org, id);
   }
 

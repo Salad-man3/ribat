@@ -4,7 +4,11 @@ import { NavButton } from '../../components/ui/nav-button';
 import { Card } from '../../components/ui/form';
 import { KpiCard } from '../../components/ui/kpi-card';
 
-export function StaffHomeKpiRow({ dashboard }: { dashboard: StaffHomeDashboard }) {
+export function StaffHomeKpiRow({
+  dashboard,
+}: {
+  dashboard: StaffHomeDashboard;
+}) {
   const { t } = useTranslation();
 
   return (

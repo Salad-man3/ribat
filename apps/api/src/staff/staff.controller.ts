@@ -1,5 +1,9 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { CurrentOrg, OrgRoute, type OrgContext } from '../auth/org-context.guard';
+import {
+  CurrentOrg,
+  OrgRoute,
+  type OrgContext,
+} from '../auth/org-context.guard';
 import { StaffService } from './staff.service';
 
 @Controller()

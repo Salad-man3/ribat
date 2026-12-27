@@ -96,9 +96,11 @@ describe('Live-tour high findings (e2e)', () => {
     await send(admin, 'post', `/members/${sheikhMemberId}/access`, {
       role: 'MEMBER',
     }).expect(403);
-    await send(admin, 'post', `/members/${sheikhMemberId}/access/reset-code`).expect(
-      403,
-    );
+    await send(
+      admin,
+      'post',
+      `/members/${sheikhMemberId}/access/reset-code`,
+    ).expect(403);
     const membership = await prisma.membership.findFirstOrThrow({
       where: { memberId: sheikhMemberId },
     });
@@ -143,11 +145,18 @@ describe('Live-tour high findings (e2e)', () => {
       periodStart: '2026-12-01',
       periodEnd: '2026-12-27',
     }).expect(201);
-    const commented = await send(sheikh, 'patch', `/report-cards/${card.body.id}`, {
-      teacherComment: 'Good progress',
-    }).expect(200);
+    const commented = await send(
+      sheikh,
+      'patch',
+      `/report-cards/${card.body.id}`,
+      {
+        teacherComment: 'Good progress',
+      },
+    ).expect(200);
     expect(commented.body.teacherComment).toBe('Good progress');
-    await send(sheikh, 'post', `/report-cards/${card.body.id}/publish`).expect(201);
+    await send(sheikh, 'post', `/report-cards/${card.body.id}/publish`).expect(
+      201,
+    );
     const listed = await send(
       guardian,
       'get',
@@ -162,9 +171,11 @@ describe('Live-tour high findings (e2e)', () => {
     const kind = await send(sheikh, 'post', '/recitation-kinds', {
       name: `Tour kind ${Date.now()}`,
     }).expect(201);
-    await send(sheikh, 'post', `/recitation-kinds/${kind.body.id}/archive`).expect(
-      200,
-    );
+    await send(
+      sheikh,
+      'post',
+      `/recitation-kinds/${kind.body.id}/archive`,
+    ).expect(200);
     const exported = await send(sheikh, 'post', '/organization/export', {
       selection: ['Member'],
     })
@@ -187,19 +198,21 @@ describe('Live-tour high findings (e2e)', () => {
       body: 'Sheikh only note',
       visibility: 'SHEIKH_ONLY',
     }).expect(201);
-    const asAdmin = await send(admin, 'get', `/members/${studentId}/notes`).expect(
-      200,
+    const asAdmin = await send(
+      admin,
+      'get',
+      `/members/${studentId}/notes`,
+    ).expect(200);
+    expect(asAdmin.body.map((row: { body: string }) => row.body)).not.toContain(
+      'Sheikh only note',
     );
-    expect(
-      asAdmin.body.map((row: { body: string }) => row.body),
-    ).not.toContain('Sheikh only note');
     const asSheikh = await send(
       sheikh,
       'get',
       `/members/${studentId}/notes`,
     ).expect(200);
-    expect(
-      asSheikh.body.map((row: { body: string }) => row.body),
-    ).toContain('Sheikh only note');
+    expect(asSheikh.body.map((row: { body: string }) => row.body)).toContain(
+      'Sheikh only note',
+    );
   });
 });

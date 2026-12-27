@@ -232,7 +232,10 @@ export class AlertsService {
     });
     const heldMarks = marks.filter((m) => m.session.status === 'HELD');
 
-    if (rule.kind === 'CONSECUTIVE_ABSENCE' || rule.kind === 'CONSECUTIVE_LATE') {
+    if (
+      rule.kind === 'CONSECUTIVE_ABSENCE' ||
+      rule.kind === 'CONSECUTIVE_LATE'
+    ) {
       const want = rule.kind === 'CONSECUTIVE_ABSENCE' ? 'ABSENT' : 'LATE';
       let streak = 0;
       const seen = new Set<string>();
@@ -258,8 +261,7 @@ export class AlertsService {
       });
       if (!last) return null;
       const days = Math.floor(
-        (fromDateString(date).getTime() - last.loggedAt.getTime()) /
-          86_400_000,
+        (fromDateString(date).getTime() - last.loggedAt.getTime()) / 86_400_000,
       );
       if (days >= rule.threshold) {
         return {

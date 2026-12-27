@@ -5,7 +5,11 @@ import {
   type AlertRuleKind,
   type UpdateAlertRuleInput,
 } from '@ribat/shared';
-import { CurrentOrg, OrgRoute, type OrgContext } from '../auth/org-context.guard';
+import {
+  CurrentOrg,
+  OrgRoute,
+  type OrgContext,
+} from '../auth/org-context.guard';
 import { createZodValidationPipe } from '../common/zod-validation.pipe';
 import { AlertsService } from './alerts.service';
 
@@ -25,7 +29,8 @@ export class AlertsController {
     @CurrentOrg() org: OrgContext,
     @Param('kind', createZodValidationPipe(AlertRuleKindSchema))
     kind: AlertRuleKind,
-    @Body(createZodValidationPipe(UpdateAlertRuleSchema)) body: UpdateAlertRuleInput,
+    @Body(createZodValidationPipe(UpdateAlertRuleSchema))
+    body: UpdateAlertRuleInput,
   ) {
     return this.alerts.updateAlertRule(org, kind, body);
   }

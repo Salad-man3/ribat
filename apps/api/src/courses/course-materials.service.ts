@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import type { Course } from '@prisma/client';
-import type { AddCourseMaterialInput, CourseMaterialResponse } from '@ribat/shared';
+import type {
+  AddCourseMaterialInput,
+  CourseMaterialResponse,
+} from '@ribat/shared';
 import type { AuditContext } from '../audit/audit-context';
 import { AuditService } from '../audit/audit.service';
 import { badRequest, conflict, notFound } from '../common/errors';

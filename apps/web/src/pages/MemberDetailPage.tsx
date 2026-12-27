@@ -55,13 +55,7 @@ export function MemberDetailPage() {
   const [editing, setEditing] = useState(false);
   const [confirmArchive, setConfirmArchive] = useState(false);
   type MemberTab =
-    | 'overview'
-    | 'hifz'
-    | 'attendance'
-    | 'plan'
-    | 'family'
-    | 'notes'
-    | 'access';
+    'overview' | 'hifz' | 'attendance' | 'plan' | 'family' | 'notes' | 'access';
   const [tab, setTab] = useState<MemberTab>('overview');
 
   const member = useQuery({

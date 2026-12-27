@@ -87,10 +87,7 @@ export class PointsService {
     });
     const byMember = new Map<string, number>();
     for (const e of entries) {
-      byMember.set(
-        e.memberId,
-        (byMember.get(e.memberId) ?? 0) + e.earnedDelta,
-      );
+      byMember.set(e.memberId, (byMember.get(e.memberId) ?? 0) + e.earnedDelta);
     }
     const sorted = [...byMember.entries()]
       .sort((a, b) => b[1] - a[1])
@@ -133,10 +130,7 @@ export class PointsService {
     });
     const byMember = new Map<string, number>();
     for (const e of entries) {
-      byMember.set(
-        e.memberId,
-        (byMember.get(e.memberId) ?? 0) + e.earnedDelta,
-      );
+      byMember.set(e.memberId, (byMember.get(e.memberId) ?? 0) + e.earnedDelta);
     }
     const top = [...byMember.entries()]
       .sort((a, b) => b[1] - a[1])

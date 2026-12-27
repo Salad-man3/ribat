@@ -55,7 +55,9 @@ export function RecitationKindsPanel() {
           {t('tags.add')}
         </Button>
       </div>
-      {kinds.isError ? <ErrorText error={kinds.error} /> : kinds.data?.length === 0 ? (
+      {kinds.isError ? (
+        <ErrorText error={kinds.error} />
+      ) : kinds.data?.length === 0 ? (
         <Empty>{t('hifz.noKinds')}</Empty>
       ) : null}
       {create.isError ? <ErrorText error={create.error} /> : null}

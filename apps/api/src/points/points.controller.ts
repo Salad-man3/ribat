@@ -1,11 +1,23 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Query,
+} from '@nestjs/common';
 import {
   CreatePointEntrySchema,
   CreateTvDisplaySchema,
   type CreatePointEntryInput,
   type CreateTvDisplayInput,
 } from '@ribat/shared';
-import { CurrentOrg, OrgRoute, type OrgContext } from '../auth/org-context.guard';
+import {
+  CurrentOrg,
+  OrgRoute,
+  type OrgContext,
+} from '../auth/org-context.guard';
 import { createZodValidationPipe } from '../common/zod-validation.pipe';
 import { PointsService } from './points.service';
 
@@ -25,7 +37,8 @@ export class PointsController {
   @OrgRoute('organization.manage')
   pointEntry(
     @CurrentOrg() org: OrgContext,
-    @Body(createZodValidationPipe(CreatePointEntrySchema)) body: CreatePointEntryInput,
+    @Body(createZodValidationPipe(CreatePointEntrySchema))
+    body: CreatePointEntryInput,
   ) {
     return this.points.manualPointEntry(org, body);
   }
@@ -58,7 +71,8 @@ export class PointsController {
   @OrgRoute('organization.manage')
   tvCreate(
     @CurrentOrg() org: OrgContext,
-    @Body(createZodValidationPipe(CreateTvDisplaySchema)) body: CreateTvDisplayInput,
+    @Body(createZodValidationPipe(CreateTvDisplaySchema))
+    body: CreateTvDisplayInput,
   ) {
     return this.points.createTvDisplay(org, body.name);
   }

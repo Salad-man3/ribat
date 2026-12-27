@@ -4,7 +4,11 @@ import { MemberNameLink } from '../../components/MemberNameLink';
 import { NavButton } from '../../components/ui/nav-button';
 import { Card } from '../../components/ui/form';
 
-export function StaffHomeFollowUp({ dashboard }: { dashboard: StaffHomeDashboard }) {
+export function StaffHomeFollowUp({
+  dashboard,
+}: {
+  dashboard: StaffHomeDashboard;
+}) {
   const { t } = useTranslation();
 
   return (

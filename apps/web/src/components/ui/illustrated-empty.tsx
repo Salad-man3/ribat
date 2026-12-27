@@ -10,7 +10,8 @@ export function IllustratedEmpty({
 }: {
   title: string;
   description?: string;
-  action?: { label: string; onClick: () => void } | { label: string; to: string };
+  action?:
+    { label: string; onClick: () => void } | { label: string; to: string };
   icon?: ReactNode;
 }) {
   return (

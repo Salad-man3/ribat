@@ -9,13 +9,15 @@ export function StaffDecisionsPage() {
   const { t } = useTranslation();
   const decisions = useQuery({
     queryKey: ['staff-decisions'],
-    queryFn: () =>
-      apiFetch<StaffDecisionItem[]>('/api/v1/staff/decisions'),
+    queryFn: () => apiFetch<StaffDecisionItem[]>('/api/v1/staff/decisions'),
   });
 
   return (
     <section className="grid gap-6">
-      <PageHeader title={t('decisions.title')} subtitle={t('decisions.subtitle')} />
+      <PageHeader
+        title={t('decisions.title')}
+        subtitle={t('decisions.subtitle')}
+      />
       <Card>
         {decisions.data?.length ? (
           <ul className="grid gap-2">

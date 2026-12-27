@@ -12,8 +12,7 @@ export function OrgHolidaysPanel() {
   const qc = useQueryClient();
   const holidays = useQuery({
     queryKey: ['org-holidays'],
-    queryFn: () =>
-      apiFetch<OrgHolidayResponse[]>('/api/v1/org-holidays'),
+    queryFn: () => apiFetch<OrgHolidayResponse[]>('/api/v1/org-holidays'),
   });
   const [form, setForm] = useState<CreateOrgHolidayInput>({
     label: '',

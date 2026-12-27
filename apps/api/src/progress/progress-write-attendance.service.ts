@@ -28,7 +28,11 @@ export class ProgressWriteAttendanceService {
     key: string,
   ): Promise<(tx: OrgTx) => Promise<Applied>> {
     const marker = this.support.teacherMemberId(w.org);
-    const { session, scope } = await this.support.writableSession(w, p.sessionId, at);
+    const { session, scope } = await this.support.writableSession(
+      w,
+      p.sessionId,
+      at,
+    );
     const enrollment = await this.support.student(w, scope, p.enrollmentId);
     // Decision 8.3: an absence already covered by an accepted excuse is recorded as excused.
     const status =

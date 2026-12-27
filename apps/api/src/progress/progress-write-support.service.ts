@@ -14,12 +14,7 @@ import type {
 import type { AuditContext } from '../audit/audit-context';
 import { AuditService } from '../audit/audit.service';
 import type { OrgContext } from '../auth/org-context.guard';
-import {
-  badRequest,
-  conflict,
-  forbidden,
-  notFound,
-} from '../common/errors';
+import { badRequest, conflict, forbidden, notFound } from '../common/errors';
 import { addDays, dateIn } from '../common/zoned-time';
 import { PrismaService, type OrgTx } from '../prisma/prisma.service';
 import {
@@ -47,7 +42,11 @@ export type Write = {
 };
 export type Applied = Omit<SyncResult, 'idempotencyKey'>;
 
-export function once<T>(w: Write, key: string, load: () => Promise<T>): Promise<T> {
+export function once<T>(
+  w: Write,
+  key: string,
+  load: () => Promise<T>,
+): Promise<T> {
   let hit = w.memo.get(key) as Promise<T> | undefined;
   if (!hit) {
     hit = load();

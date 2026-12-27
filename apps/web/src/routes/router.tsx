@@ -80,7 +80,10 @@ export const router = createBrowserRouter([
                   { path: 'staff/decisions', element: <StaffDecisionsPage /> },
                   { path: 'staff/alerts', element: <StaffAlertsPage /> },
                   { path: 'staff/plans', element: <StaffPlansPage /> },
-                  { path: 'staff/motivation', element: <StaffMotivationPage /> },
+                  {
+                    path: 'staff/motivation',
+                    element: <StaffMotivationPage />,
+                  },
                   { path: 'staff/team', element: <StaffTeamPage /> },
                   { path: 'staff/placement', element: <StaffPlacementPage /> },
                   { path: 'staff/members', element: <StaffMembersPage /> },

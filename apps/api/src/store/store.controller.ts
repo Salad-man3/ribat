@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import {
   CreateStoreItemSchema,
   CreateStoreRedemptionSchema,
@@ -7,7 +15,11 @@ import {
   type CreateStoreRedemptionInput,
   type UpdateStoreRedemptionStatusInput,
 } from '@ribat/shared';
-import { CurrentOrg, OrgRoute, type OrgContext } from '../auth/org-context.guard';
+import {
+  CurrentOrg,
+  OrgRoute,
+  type OrgContext,
+} from '../auth/org-context.guard';
 import { createZodValidationPipe } from '../common/zod-validation.pipe';
 import { StoreService } from './store.service';
 
@@ -27,7 +39,8 @@ export class StoreController {
   @OrgRoute('organization.manage')
   createItem(
     @CurrentOrg() org: OrgContext,
-    @Body(createZodValidationPipe(CreateStoreItemSchema)) body: CreateStoreItemInput,
+    @Body(createZodValidationPipe(CreateStoreItemSchema))
+    body: CreateStoreItemInput,
   ) {
     return this.store.createStoreItem(org, body);
   }

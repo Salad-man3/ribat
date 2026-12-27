@@ -31,7 +31,10 @@ export function TvDisplayPage() {
       </h1>
       <ol className="mt-8 grid gap-3 text-xl">
         {board.data?.rows.map((row, i) => (
-          <li key={i} className="flex justify-between border-b border-white/20 pb-2">
+          <li
+            key={i}
+            className="flex justify-between border-b border-white/20 pb-2"
+          >
             <span>{row.name}</span>
             <span className="tabular-nums">{row.score}</span>
           </li>

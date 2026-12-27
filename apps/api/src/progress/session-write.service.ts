@@ -1,5 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import type { CreateSessionInput, SessionResponse, UpdateSessionInput } from '@ribat/shared';
+import type {
+  CreateSessionInput,
+  SessionResponse,
+  UpdateSessionInput,
+} from '@ribat/shared';
 import type { AuditContext } from '../audit/audit-context';
 import { AuditService } from '../audit/audit.service';
 import type { OrgContext } from '../auth/org-context.guard';
@@ -139,5 +143,4 @@ export class SessionWriteService {
   }
 
   // -------------------------------------------------------------------------
-
 }

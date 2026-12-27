@@ -48,8 +48,7 @@ export function StaffPlansPage() {
     },
   });
 
-  const memMaterials =
-    materials.data?.filter((m) => m.kind === 'QURAN') ?? [];
+  const memMaterials = materials.data?.filter((m) => m.kind === 'QURAN') ?? [];
 
   return (
     <section className="grid gap-6">

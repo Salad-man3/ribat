@@ -13,7 +13,10 @@ export function RecordTabs<T extends string>({
   onChange: (id: T) => void;
 }) {
   return (
-    <div className="flex flex-wrap gap-1 border-b border-line pb-1" role="tablist">
+    <div
+      className="flex flex-wrap gap-1 border-b border-line pb-1"
+      role="tablist"
+    >
       {tabs.map((tab) => (
         <button
           key={tab.id}
