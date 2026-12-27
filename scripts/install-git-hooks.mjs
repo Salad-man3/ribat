@@ -13,13 +13,28 @@ if (!existsSync(gitDir)) {
 const hooksDir = join(gitDir, 'hooks');
 mkdirSync(hooksDir, { recursive: true });
 
-const guardScript = join(root, 'scripts/public-push-guard.mjs');
+const pushGuard = join(root, 'scripts/public-push-guard.mjs');
+const commitGuard = join(root, 'scripts/commit-msg-guard.mjs');
+
 const prePushPath = join(hooksDir, 'pre-push');
-const contents = `#!/bin/sh
+writeFileSync(
+  prePushPath,
+  `#!/bin/sh
 # Installed by scripts/install-git-hooks.mjs (pnpm prepare). Do not edit by hand.
 remote="$1"
-exec node "${guardScript}" hook "$remote"
-`;
-
-writeFileSync(prePushPath, contents, { mode: 0o755 });
+exec node "${pushGuard}" hook "$remote"
+`,
+  { mode: 0o755 },
+);
 chmodSync(prePushPath, 0o755);
+
+const commitMsgPath = join(hooksDir, 'commit-msg');
+writeFileSync(
+  commitMsgPath,
+  `#!/bin/sh
+# Installed by scripts/install-git-hooks.mjs (pnpm prepare). Do not edit by hand.
+exec node "${commitGuard}" "$1"
+`,
+  { mode: 0o755 },
+);
+chmodSync(commitMsgPath, 0o755);

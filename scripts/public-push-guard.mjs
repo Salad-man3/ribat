@@ -18,7 +18,8 @@ export function isPublicRibatRemoteUrl(url) {
 export function isPrivateRepoPath(filePath) {
   const p = filePath.replace(/\\/g, '/');
   if (p === '.github/workflows/demo-deploy.yml') return true;
-  if (p.startsWith('apps/demo/')) return true;
+  if (p === 'deploy/compose.demo.yml') return true;
+  if (p === 'apps/demo' || p.startsWith('apps/demo/')) return true;
   if (p.startsWith('docs/')) return true;
   if (p.startsWith('abrar/')) return true;
   return false;

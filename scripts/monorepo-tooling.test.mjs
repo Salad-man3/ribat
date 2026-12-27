@@ -67,6 +67,7 @@ describe('public push guard', () => {
 
   it('flags private-only repo paths', () => {
     assert.equal(isPrivateRepoPath('apps/demo/package.json'), true);
+    assert.equal(isPrivateRepoPath('deploy/compose.demo.yml'), true);
     assert.equal(isPrivateRepoPath('docs/product/01-scope.md'), true);
     assert.equal(isPrivateRepoPath('abrar/foo.md'), true);
     assert.equal(isPrivateRepoPath('.github/workflows/demo-deploy.yml'), true);
