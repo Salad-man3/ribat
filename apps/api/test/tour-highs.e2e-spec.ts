@@ -22,7 +22,7 @@ import {
 
 const prisma = createPrismaClient();
 
-describe('Live-tour high findings (e2e)', () => {
+describe('Critical API regressions (e2e)', () => {
   let app: INestApplication<App>;
   let orgs: TwoOrganizations;
   let sheikh: AuthenticatedSession;
