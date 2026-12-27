@@ -28,7 +28,7 @@ export function isPrivateRepoPath(filePath) {
 /** @param {string} localSha @param {string} remoteSha */
 export function changedPathsBetween(localSha, remoteSha) {
   const range = `${remoteSha}..${localSha}`;
-  const out = execFileSync('git', ['diff', '--name-only', range], {
+  const out = execFileSync('git', ['diff', '--name-only', '--diff-filter=AM', range], {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   });

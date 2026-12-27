@@ -130,38 +130,11 @@ All commands below run from the repository root.
 
 | You want to        | Use                                                                      | You need                                                      | Runs at                                                     |
 | ------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------- | ----------------------------------------------------------- |
-| Run the demo       | [Run the demo](#run-the-demo) below                                      | Docker with Compose v2                                        | http://localhost:3000 (built app + API, one origin)         |
 | Change the code    | [Development setup](./CONTRIBUTING.md#development-setup) in CONTRIBUTING | Node 20+, pnpm, Docker for Postgres and Redis                 | http://localhost:5173 (PWA) and http://localhost:3000 (API) |
 | Put it on a server | [Production](#production) below                                          | Docker, `POSTGRES_PASSWORD`, `SESSION_SECRET`, and `APP_URL`    | Your host (Caddy on port 80)                                |
 | Install on Android | [apps/android/README.md](apps/android/README.md)                         | A deployed HTTPS site, JDK and Android SDK to build the shell | Play Store or an APK link                                   |
 
-The demo runs a **built copy** of Ribat inside Docker (API and PWA together). Development runs Ribat **from your source files** on the host; Docker only provides Postgres and Redis.
-
-**Note:** Both the demo and development use port **3000** for the API. Stop the demo before you start `pnpm dev`.
-
-### Run the demo
-
-You need Docker with Compose v2. Node and pnpm are not required.
-
-1. Build and start the stack (Postgres, Redis, and Ribat in one container):
-
-   ```bash
-   docker compose -f deploy/compose.demo.yml up -d --build
-   ```
-
-2. Load fictional demo data (مسجد النور):
-
-   ```bash
-   docker compose -f deploy/compose.demo.yml run --rm seed
-   ```
-
-**Expected:** http://localhost:3000 shows the sign-in page. Log in with a [demo account](#demo-accounts) (password `demo-ribat-2026`).
-
-**Stop:** `docker compose -f deploy/compose.demo.yml down`
-
-**Reset data:** `docker compose -f deploy/compose.demo.yml down -v` removes the demo database volume; run the seed command again after you bring the stack back up.
-
-**Note:** Editing the repo does not change the running demo. Rebuild with `docker compose -f deploy/compose.demo.yml up -d --build`.
+Development runs Ribat **from your source files** on the host; Docker only provides Postgres and Redis.
 
 ### Develop
 
@@ -173,22 +146,6 @@ Follow [Development setup](./CONTRIBUTING.md#development-setup) in CONTRIBUTING.
 
 The store shell opens your **deployed** HTTPS site, not local `:5173`. Build and test steps are in [apps/android/README.md](apps/android/README.md).
 
-### Demo accounts
-
-All demo accounts use the password `demo-ribat-2026`. The data is fictional: مسجد النور has
-100 members with Arabic names, 10 circles and lessons, 10 materials, and four weeks of
-attendance, recitations and lesson pages, so every screen has something to show.
-
-| Phone                 | Role                          | Sees                                                                 |
-| --------------------- | ----------------------------- | -------------------------------------------------------------------- |
-| `+963999001001`       | Sheikh                        | Everything in مسجد النور, including private notes                    |
-| `+963999001010`       | Admin                         | Members, courses and settings                                        |
-| `+963999001030`       | Member, teacher               | Their portal, the two circles they teach, and class mode at `/teach` |
-| `+963999001101`…`109` | Member, teacher               | One circle or lesson each                                            |
-| `+963999001050`       | Guardian                      | Their own child only                                                 |
-| `+963999001201`…`224` | Guardian                      | Their own children only                                              |
-| `+963999002001`       | Sheikh, isolation test mosque | Nothing from مسجد النور                                              |
-
 ### Import members from CSV
 
 ```bash
@@ -199,7 +156,7 @@ The import validates every row first and writes nothing if any row fails.
 
 ## Commands
 
-These apply when you use the [development setup](./CONTRIBUTING.md#development-setup) (not the Docker demo).
+These apply when you use the [development setup](./CONTRIBUTING.md#development-setup).
 
 | Command                                 | Does                                                            |
 | --------------------------------------- | --------------------------------------------------------------- |
@@ -210,7 +167,7 @@ These apply when you use the [development setup](./CONTRIBUTING.md#development-s
 | `pnpm test`                             | Unit tests (API, web, shared)                                   |
 | `pnpm test:e2e`                         | API integration tests against real Postgres and Redis           |
 | `pnpm db:migrate`                       | Apply Prisma migrations                                         |
-| `pnpm db:seed`                          | Reset the demo data                                             |
+| `pnpm db:seed`                          | Load development seed data                                      |
 | `pnpm db:studio`                        | Open Prisma Studio                                              |
 | `pnpm --filter api projections:rebuild` | Rebuild memorization summaries from the ledger                  |
 | `pnpm android:update`                   | Regenerate the Android TWA project from `twa-manifest.json`     |
