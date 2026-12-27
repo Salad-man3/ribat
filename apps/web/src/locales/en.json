@@ -1,4 +1,13 @@
 {
+  "period": {
+    "from": "From",
+    "to": "To"
+  },
+  "whatsapp": {
+    "previewTitle": "WhatsApp message",
+    "previewBody": "Message",
+    "open": "Open WhatsApp"
+  },
   "appName": "Ribat",
   "tagline": "Mosque education operations platform",
   "switchToArabic": "العربية",
@@ -26,10 +35,17 @@
     "support": "Contact hosting",
     "reports": "Reports & stats",
     "more": "More",
+    "decisions": "Decisions",
+    "plans": "Plans",
+    "alerts": "Alerts",
+    "motivation": "Motivation",
+    "team": "Team",
     "zone": {
       "today": "Today",
       "people": "People",
       "teaching": "Teaching",
+      "followup": "Follow-up",
+      "motivation": "Motivation",
       "mosque": "Mosque",
       "record": "Record"
     },
@@ -38,6 +54,79 @@
       "reports": "Reports",
       "teach": "Class"
     }
+  },
+  "search": {
+    "placeholder": "Search students or halaqas…",
+    "close": "Close"
+  },
+  "decisions": {
+    "title": "Waiting for you",
+    "subtitle": "Join requests, excuses, and store redemptions in one place.",
+    "review": "Review",
+    "empty": "Nothing needs your decision right now.",
+    "kind": {
+      "JOIN": "Join application",
+      "EXCUSE": "Excuse request",
+      "STORE": "Store redemption"
+    }
+  },
+  "alerts": {
+    "title": "Automatic alerts",
+    "subtitle": "Rules run each evening; guardians and staff get in-app notifications.",
+    "rules": "Rules",
+    "sentLog": "Sent log",
+    "threshold": "Threshold: {{count}}",
+    "on": "On",
+    "off": "Off",
+    "kind": {
+      "CONSECUTIVE_ABSENCE": "Consecutive absence",
+      "CONSECUTIVE_LATE": "Consecutive lateness",
+      "NO_RECITATION": "No recitation",
+      "PAGES_MILESTONE": "Pages milestone"
+    }
+  },
+  "plans": {
+    "title": "Memorization plans",
+    "subtitle": "Session-based targets; teachers set amounts per halaqa or student.",
+    "empty": "No active plans yet.",
+    "row": "{{pages}} pages per session · from {{start}}",
+    "pagesPerSession": "Pages per session",
+    "nextTarget": "Next session target",
+    "pageNumber": "From page {{page}}",
+    "onTrack": "On track for this plan",
+    "behind": "Behind plan — review with the teacher",
+    "nextTargetShort": "target p.{{page}}",
+    "createTitle": "New plan",
+    "create": "Save plan",
+    "pickMaterial": "Choose material",
+    "startDate": "Start date",
+    "activeList": "Active plans"
+  },
+  "motivation": {
+    "title": "Motivation",
+    "subtitle": "Points, store, and hallway displays.",
+    "tabPoints": "Points",
+    "tabStore": "Store",
+    "tabTv": "TV",
+    "tabLeaderboard": "Leaderboard",
+    "points": "Points",
+    "pointsHint": "Balances start at zero when you enable points; spending does not lower leaderboard totals.",
+    "enablePoints": "Enable points",
+    "disablePoints": "Disable points",
+    "lookupMember": "Member ID",
+    "memberIdPlaceholder": "Paste member UUID",
+    "balance": "Earned {{earned}} · Spendable {{spend}}",
+    "store": "Rewards",
+    "tv": "Displays",
+    "createTv": "New display",
+    "defaultTvName": "Hall display",
+    "tvHint": "Open /tv/CODE on a browser in the mosque.",
+    "tvInvalid": "This display code is not valid.",
+    "tvLoading": "Loading…"
+  },
+  "team": {
+    "title": "Team",
+    "subtitle": "Teachers and administrators."
   },
   "stats": {
     "title": "Reports & stats",
@@ -50,6 +139,8 @@
     "attendanceRate": "Attendance rate",
     "pagesThisWeek": "Pages this week",
     "pagesInPeriod": "Pages in period",
+    "exportExcel": "Export CSV",
+    "exportPdf": "Print / PDF",
     "reportWindow": "Report window",
     "window7": "7 days",
     "window30": "30 days",
@@ -120,9 +211,11 @@
     "createPassword": "Save password",
     "haveSetupCode": "I have a setup code",
     "backToLogin": "Back to sign in",
-    "demoTitle": "Demo logins",
+    "demoTitle": "Quick sign-in",
     "demoHint": "Fictional accounts. Each one sees a different slice of the same mosque.",
-    "demoOtherOrg": "Sheikh, other mosque"
+    "demoOtherOrg": "Sheikh, other mosque",
+    "seedTeacher": "Teacher",
+    "seedStudent": "Student"
   },
   "demo": {
     "banner": "Demo — your changes disappear when you refresh the page.",
@@ -141,7 +234,10 @@
     "continue": "Continue to password setup"
   },
   "staff": {
-    "homeTitle": "Lobby",
+    "homeTitle": "Today",
+    "decisionsPending": "{{count}} waiting for you",
+    "decisionsClear": "Nothing waiting for your decision",
+    "kpiVsPrior": "vs earlier period",
     "activeMembers": "Active members",
     "activeTeachers": "Active teachers",
     "activeCourses": "Active courses",
@@ -165,10 +261,30 @@
     "todayAbsencesEmpty": "No absences recorded for today's classes yet.",
     "todayMemorization": "{{count}} recitations logged today",
     "todayMemorizationEmpty": "No recitation logged yet today.",
-    "todayMemorizationLine": "{{name}} · {{course}} · p. {{from}}–{{to}}",
-    "todayMemorizationSuffix": " · {{course}} · p. {{from}}–{{to}}",
-    "todayAbsenceLine": "{{name}} · {{course}}",
-    "reviewJoinApplications": "Review {{count}} join requests"
+    "todayPages": "p. {{from}}–{{to}}",
+    "reviewJoinApplications": "Review {{count}} join requests",
+    "allPrograms": "All programs",
+    "setupTitle": "Get started",
+    "setup": {
+      "courses": "Create your first halaqa",
+      "teachers": "Add teachers to the team",
+      "members": "Add students",
+      "join": "Clear pending join requests"
+    },
+    "todayHalaqat": "Today's halaqat",
+    "todayHalaqatEmpty": "No classes scheduled today",
+    "recordingComplete": "Attendance recorded",
+    "recordingPending": "{{marked}} / {{roster}} marked",
+    "attendanceTrend": "Attendance trend",
+    "attendanceTrendEmpty": "No attendance recorded in this period",
+    "followUp": "Needs follow-up",
+    "followUpClear": "No students flagged for low attendance this period",
+    "leaderboardEmpty": "No memorization logged this period yet"
+  },
+  "table": {
+    "selected": "{{count}} selected",
+    "selectAll": "Select all rows",
+    "selectRow": "Select row"
   },
   "memberOverview": {
     "studying": "Studying",
@@ -209,6 +325,18 @@
     "createTitle": "Add member",
     "create": "Create member",
     "editTitle": "Edit member",
+    "tabOverview": "Overview",
+    "tabPlan": "Plan",
+    "idCardTitle": "Member ID card",
+    "idCardHint": "QR contains a revocable token only — no login or personal data.",
+    "idCardPrint": "Print card",
+    "idCardIssue": "Issue QR",
+    "idCardReissue": "Reissue QR",
+    "idCardRevoke": "Revoke QR",
+    "idCardIssueHint": "Issue a QR when you are ready to print. Nothing is sent externally.",
+    "photoTitle": "Portrait",
+    "photoEmpty": "No photo yet.",
+    "photoUpload": "Upload photo",
     "tabHifz": "Hifz & tags",
     "tabAttendance": "Attendance",
     "tabFamily": "Family",
@@ -304,7 +432,9 @@
     "mode": {
       "existing": "Existing member",
       "new": "New person"
-    }
+    },
+    "whatsappShare": "WhatsApp",
+    "whatsappProgress": "Update about {{child}} from Ribat"
   },
   "household": {
     "title": "Siblings",
@@ -367,7 +497,9 @@
     "resetCode": "Issue a new setup code",
     "grant": "Grant access",
     "sendWhatsApp": "Send on WhatsApp",
-    "whatsappHint": "Opens WhatsApp (app on your phone, WhatsApp Web on a computer). You still press Send. If Web is not signed in, copy the code above."
+    "whatsappHint": "Opens WhatsApp (app on your phone, WhatsApp Web on a computer). You still press Send. If Web is not signed in, copy the code above.",
+    "issueIdCard": "Issue ID card QR",
+    "idCardToken": "QR token (store on card)"
   },
   "roles": {
     "title": "Roles & access",
@@ -414,6 +546,8 @@
   },
   "settings": {
     "title": "Settings",
+    "indexTitle": "Find a setting",
+    "indexPlaceholder": "Search settings…",
     "hub": {
       "mosque": "Mosque settings",
       "extraFields": "Extra fields"
@@ -472,6 +606,8 @@
     "name": "Mosque name",
     "locale": "Default language",
     "pointsEnabled": "Enable points",
+    "storeEnabled": "Enable rewards store",
+    "photosEnabled": "Allow member portrait photos",
     "tagsEnabled": "Enable member tags",
     "tagsEnabledHint": "Create and assign tags under Roles & access.",
     "prayer": "Prayer times",
@@ -479,6 +615,11 @@
     "prayerMethod": "Calculation method",
     "latitude": "Latitude",
     "longitude": "Longitude",
+    "holidaysTitle": "Mosque-wide holidays",
+    "holidayLabel": "Label",
+    "holidayFrom": "From",
+    "holidayTo": "To",
+    "holidayAdd": "Add holiday",
     "offsets": "Offsets (minutes)",
     "offsetsHint": "Shift a calculated time to match the mosque's own schedule.",
     "prayers": {
@@ -938,6 +1079,7 @@
     "title": "Class mode",
     "today": "Today's classes",
     "noKit": "Class mode needs one connection first to download today's classes.",
+    "wrongAccount": "This class list belongs to another account. Sign in as that teacher, or connect to refresh.",
     "historyBanner": "Past session — {{date}}",
     "historyEdit": "Edit",
     "historyViewOnly": "View only",
@@ -1200,6 +1342,14 @@
     },
     "passed": "passed",
     "failed": "did not pass",
+    "FOLLOW_UP_ALERT": {
+      "title": "Follow-up needed",
+      "body": "{{summary}}"
+    },
+    "STORE_REDEMPTION": {
+      "title": "Store request",
+      "body": "A student requested a reward."
+    },
     "ABSENCE_SUMMARY": {
       "title": "Today's absences — {{date}}",
       "body": "{{items}}"
@@ -1322,6 +1472,7 @@
     "conflicts": "{{count}} scheduling overlap(s) — you can still save."
   },
   "staffCalendar": {
+    "overlaps": "Overlaps an earlier class",
     "title": "Calendar",
     "subtitle": "All halaqas and dars in one week view.",
     "filterHalaqa": "Halaqa",

@@ -5,6 +5,8 @@ import type { MemberProgressResponse } from '@ribat/shared';
 import { apiFetch } from '../api/api-fetch';
 import { ProgressPanel } from '../components/family';
 import { MemberHalaqatOverview } from '../components/MemberHalaqatOverview';
+import { MemberMemorizationPlan } from '../components/MemberMemorizationPlan';
+import { Card } from '../components/ui/form';
 import { BackLink, ErrorText, PageHeader } from '../components/ui/form';
 
 export function GuardianMemberPage() {
@@ -25,6 +27,9 @@ export function GuardianMemberPage() {
       <BackLink to="/guardian">{t('guardian.homeTitle')}</BackLink>
       <PageHeader chrome title={name ?? '…'} />
       <MemberHalaqatOverview memberId={id} />
+      <Card title={t('members.tabPlan')}>
+        <MemberMemorizationPlan memberId={id} />
+      </Card>
       <ProgressPanel memberId={id} showExcuse={false} />
     </section>
   );

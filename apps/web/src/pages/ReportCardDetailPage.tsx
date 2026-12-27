@@ -150,6 +150,8 @@ export function ReportCardDetailPage({ listPath }: { listPath: string }) {
               </Button>
             ) : null}
           </div>
+          {saveComment.isError ? <ErrorText error={saveComment.error} /> : null}
+          {publish.isError ? <ErrorText error={publish.error} /> : null}
         </Card>
       ) : (
         <>

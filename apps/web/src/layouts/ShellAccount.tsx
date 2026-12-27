@@ -9,7 +9,6 @@ const rowClass =
   'flex min-h-11 w-full items-center rounded-lg px-3 text-start text-sm font-medium text-chrome-ink hover:bg-white/10';
 
 type Props = {
-  variant: 'sidebar' | 'drawer';
   phone?: string;
   role?: MembershipRole;
   activeView: 'ADMIN' | 'MEMBER' | null;
@@ -20,7 +19,6 @@ type Props = {
 };
 
 export function ShellAccount({
-  variant,
   phone,
   role,
   activeView,
@@ -31,63 +29,18 @@ export function ShellAccount({
 }: Props) {
   const { t, i18n } = useTranslation();
 
-  const items = (
-    <>
-      {activeView ? (
-        <Button
-          type="button"
-          variant="chrome"
-          className={cn(rowClass, 'justify-start')}
-          onClick={onToggleView}
-          disabled={togglePending}
-        >
-          {activeView === 'ADMIN'
-            ? t('shell.switchToMember')
-            : t('shell.switchToAdmin')}
-        </Button>
-      ) : null}
-      <Button
-        type="button"
-        variant="chrome"
-        className={cn(rowClass, 'justify-start')}
-        onClick={onLanguage}
-      >
-        {i18n.language === 'ar' ? t('switchToEnglish') : t('switchToArabic')}
-      </Button>
-      <CalendarPicker variant="chrome" className={cn(rowClass, 'border-0')} />
-      <ThemePicker
-        variant="chrome"
-        className={cn(rowClass, 'justify-start border-0')}
-      />
-      <Button
-        type="button"
-        variant="chrome"
-        className={cn(
-          rowClass,
-          'justify-start text-chrome-muted hover:text-chrome-ink',
-        )}
-        onClick={onSignOut}
-      >
-        {t('shell.signOut')}
-      </Button>
-    </>
-  );
-
-  if (variant === 'drawer') {
-    return (
-      <div className="grid gap-0.5 border-t border-white/20 pt-4">
-        {phone && role ? (
-          <p className="px-3 pb-2 text-xs text-chrome-muted">
-            {phone} · {t(`roles.${role}`)}
-          </p>
-        ) : null}
-        {items}
-      </div>
-    );
-  }
-
   return (
-    <details className="group border-t border-white/20 pt-3">
+    <details
+      className="group mt-auto border-t border-white/20 pt-3"
+      onToggle={(event) => {
+        if (event.currentTarget.open) {
+          event.currentTarget.scrollIntoView({
+            block: 'end',
+            inline: 'nearest',
+          });
+        }
+      }}
+    >
       <summary
         className={cn(
           rowClass,
@@ -102,11 +55,55 @@ export function ShellAccount({
             </span>
           ) : null}
         </span>
-        <span className="text-xs text-chrome-muted" aria-hidden>
+        <span
+          className="text-xs text-chrome-muted transition-transform group-open:rotate-180"
+          aria-hidden
+        >
           ▾
         </span>
       </summary>
-      <div className="mt-1 grid gap-0.5">{items}</div>
+      <div
+        role="group"
+        className="ms-3 mt-1 hidden grid-cols-1 gap-0.5 rounded-lg border border-white/25 bg-white/5 p-1 group-open:grid"
+      >
+        {activeView ? (
+          <Button
+            type="button"
+            variant="chrome"
+            className={cn(rowClass, 'justify-start')}
+            onClick={onToggleView}
+            disabled={togglePending}
+          >
+            {activeView === 'ADMIN'
+              ? t('shell.switchToMember')
+              : t('shell.switchToAdmin')}
+          </Button>
+        ) : null}
+        <Button
+          type="button"
+          variant="chrome"
+          className={cn(rowClass, 'justify-start')}
+          onClick={onLanguage}
+        >
+          {i18n.language === 'ar' ? t('switchToEnglish') : t('switchToArabic')}
+        </Button>
+        <CalendarPicker variant="chrome" className={cn(rowClass, 'border-0')} />
+        <ThemePicker
+          variant="chrome"
+          className={cn(rowClass, 'justify-start border-0')}
+        />
+        <Button
+          type="button"
+          variant="chrome"
+          className={cn(
+            rowClass,
+            'justify-start text-chrome-muted hover:text-chrome-ink',
+          )}
+          onClick={onSignOut}
+        >
+          {t('shell.signOut')}
+        </Button>
+      </div>
     </details>
   );
 }

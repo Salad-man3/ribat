@@ -6,7 +6,7 @@ import { Emblem } from '../components/Emblem';
 import { cn } from '../lib/utils';
 import type { NavEntry, NavZone, PhoneTab } from './app-nav';
 import { isPhoneTabActive, mobileScreenTitleKey } from './app-nav';
-import { NavZoneHeading } from './NavZoneHeading';
+import { NavGroup, NavZoneHeading } from './NavZoneHeading';
 
 const iconClass = 'size-6 shrink-0';
 
@@ -186,7 +186,7 @@ function DrawerNavEntries({
       const groupActive = underMembers;
 
       return (
-        <div key={entry.matchPrefix} className="grid w-full gap-1">
+        <NavGroup key={entry.matchPrefix} open={open}>
           <button
             type="button"
             aria-expanded={open}
@@ -221,7 +221,7 @@ function DrawerNavEntries({
               ))}
             </div>
           ) : null}
-        </div>
+        </NavGroup>
       );
     });
 
@@ -363,21 +363,23 @@ export function PhoneChrome({
             aria-label={t('shell.closeMenu')}
             onClick={() => setDrawerOpen(false)}
           />
-          <aside className="chrome-lattice absolute inset-y-0 start-0 flex w-[min(18rem,88vw)] flex-col gap-6 overflow-y-auto bg-chrome p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] text-chrome-ink shadow-xl">
+          <aside className="chrome-lattice absolute inset-y-0 start-0 flex w-[min(18rem,88vw)] flex-col bg-chrome text-chrome-ink shadow-xl">
             <div aria-hidden className="frieze-y absolute inset-y-0 end-0" />
-            <div className="flex items-center gap-3">
-              <Emblem className="size-8" />
-              <div>
-                <p className="font-brand text-2xl font-semibold">
-                  {t('appName')}
-                </p>
+            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] [scrollbar-gutter:stable]">
+              <div className="flex items-center gap-3">
+                <Emblem className="size-8" />
+                <div>
+                  <p className="font-brand text-2xl font-semibold">
+                    {t('appName')}
+                  </p>
+                </div>
               </div>
+              <DrawerNavEntries
+                block={navBlock}
+                onNavigate={() => setDrawerOpen(false)}
+              />
+              {drawerAccount}
             </div>
-            <DrawerNavEntries
-              block={navBlock}
-              onNavigate={() => setDrawerOpen(false)}
-            />
-            <div className="mt-auto">{drawerAccount}</div>
           </aside>
         </div>
       ) : null}

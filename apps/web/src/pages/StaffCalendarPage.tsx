@@ -1,20 +1,25 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 import type { StaffSessionsResponse } from '@ribat/shared';
 import { apiFetch } from '../api/api-fetch';
-import { Card, PageHeader, Field, inputClass } from '../components/ui/form';
+import { WeekSchedule } from '../components/WeekSchedule';
+import {
+  Card,
+  ErrorText,
+  Field,
+  PageHeader,
+  inputClass,
+} from '../components/ui/form';
+import { Skeleton } from '../components/ui/skeleton';
 import {
   addDays,
-  formatTimeRange,
   weekBoundsSaturdayFirst,
   today,
 } from '../lib/domain';
-import { overlapColumns } from '../lib/calendar-overlap';
 
 export function StaffCalendarPage() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const bounds = weekBoundsSaturdayFirst(today());
   const [from, setFrom] = useState(bounds.from);
   const to = addDays(from, 6);
@@ -35,21 +40,6 @@ export function StaffCalendarPage() {
       ? list.filter((s) => s.courseId === courseFilter)
       : list;
   }, [sessions.data, courseFilter]);
-
-  const byDay = useMemo(() => {
-    const map = new Map<string, typeof rows>();
-    for (const s of rows) {
-      const list = map.get(s.date) ?? [];
-      list.push(s);
-      map.set(s.date, list);
-    }
-    return map;
-  }, [rows]);
-
-  const days = useMemo(
-    () => Array.from({ length: 7 }, (_, i) => addDays(from, i)),
-    [from],
-  );
 
   return (
     <section className="grid gap-6">
@@ -85,42 +75,15 @@ export function StaffCalendarPage() {
           </select>
         </Field>
       </div>
-      <div className="grid gap-3 md:grid-cols-7">
-        {days.map((date) => {
-          const daySessions = byDay.get(date) ?? [];
-          const cols = overlapColumns(
-            daySessions.map((s) => ({
-              id: s.id,
-              startsAt: s.startsAt,
-              endsAt: s.endsAt,
-            })),
-          );
-          return (
-            <Card key={date} title={date}>
-              <ul className="grid gap-1 text-xs">
-                {daySessions.map((s) => (
-                  <li
-                    key={s.id}
-                    style={{
-                      marginInlineStart: `${(cols.get(s.id) ?? 0) * 8}px`,
-                    }}
-                  >
-                    <Link
-                      to={`/staff/courses/${s.courseId}`}
-                      className="block rounded border border-line bg-surface p-1 hover:border-accent"
-                    >
-                      <span className="font-semibold">{s.courseName}</span>
-                      <span className="block text-muted">
-                        {formatTimeRange(s.startsAt, s.endsAt, i18n.language)}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          );
-        })}
-      </div>
+      <Card>
+        {sessions.isError ? (
+          <ErrorText error={sessions.error} />
+        ) : sessions.data ? (
+          <WeekSchedule from={from} today={today()} sessions={rows} markOverlaps />
+        ) : (
+          <Skeleton className="h-64" />
+        )}
+      </Card>
     </section>
   );
 }

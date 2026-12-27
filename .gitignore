@@ -12,6 +12,7 @@ abrar
 graphify-out
 .cursor/projects
 apps/api/.env
+apps/api/uploads/
 .cursor
 docs/internal
 docs/demo

@@ -20,6 +20,8 @@ const CATEGORY_BY_TYPE: Record<string, NotificationCategory> = {
   SESSION_NOT_TAKEN: 'schedule',
   ANNOUNCEMENT: 'announcements',
   REPORT_CARD: 'progress',
+  FOLLOW_UP_ALERT: 'attendance',
+  STORE_REDEMPTION: 'progress',
 };
 
 export function notificationCategory(type: string): NotificationCategory {

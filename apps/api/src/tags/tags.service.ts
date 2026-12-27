@@ -6,7 +6,7 @@ import type {
 } from '@ribat/shared';
 import type { AuditContext } from '../audit/audit-context';
 import { AuditService } from '../audit/audit.service';
-import { conflict, notFound } from '../common/errors';
+import { conflict, forbidden, notFound } from '../common/errors';
 import { readOrganizationSettings } from '../organizations/organization.mapper';
 import { PrismaService } from '../prisma/prisma.service';
 import { toTagResponse } from './tag.mapper';
@@ -136,6 +136,7 @@ export class TagsService {
     organizationId: string,
     memberId: string,
     tagIds: string[],
+    actorRole?: string,
   ): Promise<string[]> {
     await this.assertTagsEnabled(organizationId);
     const unique = [...new Set(tagIds)];
@@ -144,9 +145,16 @@ export class TagsService {
         .forOrganization(organizationId)
         .tag.findMany({
           where: { id: { in: unique }, archivedAt: null },
-          select: { id: true },
+          select: { id: true, permissions: true },
         });
       if (found.length !== unique.length) throw notFound('Tag');
+      const privileged = found.some((tag) => {
+        const keys = Array.isArray(tag.permissions) ? tag.permissions : [];
+        return keys.length > 0;
+      });
+      if (privileged && actorRole !== 'SHEIKH') {
+        throw forbidden('Only the sheikh may assign a privileged tag');
+      }
     }
     const db = this.prisma.forOrganization(organizationId);
     await db.$transaction([

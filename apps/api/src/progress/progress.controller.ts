@@ -46,8 +46,11 @@ import {
 } from '../auth/org-context.guard';
 import { createZodValidationPipe } from '../common/zod-validation.pipe';
 import { CourseAccessService } from '../courses/course-access.service';
+import { ClassKitService } from './class-kit.service';
+import { CourseHalaqaWallService } from './course-halaqa-wall.service';
 import { ProgressReaderService } from './progress-reader.service';
 import { ProgressWriterService } from './progress-writer.service';
+import { SessionWriteService } from './session-write.service';
 import { RecitationKindsService } from './recitation-kinds.service';
 
 const id = new ParseUUIDPipe();
@@ -72,6 +75,9 @@ export class ProgressController {
   constructor(
     private readonly reader: ProgressReaderService,
     private readonly writer: ProgressWriterService,
+    private readonly classKitService: ClassKitService,
+    private readonly halaqaWallService: CourseHalaqaWallService,
+    private readonly sessionWrite: SessionWriteService,
     private readonly recitationKinds: RecitationKindsService,
     private readonly courseAccess: CourseAccessService,
   ) {}
@@ -81,7 +87,7 @@ export class ProgressController {
   @Get('class-kit')
   @OrgRoute()
   classKit(@CurrentOrg() org: OrgContext) {
-    return this.reader.classKit(org);
+    return this.classKitService.classKit(org);
   }
 
   @Get('courses/:id/halaqa-wall')
@@ -91,7 +97,7 @@ export class ProgressController {
     @Param('id', id) courseId: string,
   ) {
     await this.courseAccess.forStaffOrTeacher(org, courseId);
-    return this.reader.courseHalaqaWall(org, courseId);
+    return this.halaqaWallService.courseHalaqaWall(org, courseId);
   }
 
   /** SYNC-09…12: up to 200 mutations, each in its own transaction, in the order sent. */
@@ -141,7 +147,7 @@ export class ProgressController {
     @Body(createZodValidationPipe(CreateSessionSchema))
     body: CreateSessionInput,
   ) {
-    return this.reader.addSession(org, audit, courseId, body);
+    return this.sessionWrite.addSession(org, audit, courseId, body);
   }
 
   @Patch('sessions/:id')
@@ -153,7 +159,7 @@ export class ProgressController {
     @Body(createZodValidationPipe(UpdateSessionSchema))
     body: UpdateSessionInput,
   ) {
-    return this.reader.updateSession(org, audit, sessionId, body);
+    return this.sessionWrite.updateSession(org, audit, sessionId, body);
   }
 
   @Get('sessions/:id/attendance')

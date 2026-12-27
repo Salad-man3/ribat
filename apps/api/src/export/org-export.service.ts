@@ -107,26 +107,33 @@ export class OrgExportService {
             if (typeof key === 'string') data[key] = row.getCell(idx).value;
           });
           if (!data.id) continue;
-          await db.member.upsert({
-            where: { id: String(data.id) },
-            create: {
-              id: String(data.id),
-              organizationId: org.organizationId,
-              firstName: String(data.firstName ?? ''),
-              fatherName: String(data.fatherName ?? ''),
-              familyName: String(data.familyName ?? ''),
-              birthDate: new Date(String(data.birthDate ?? '2010-01-01')),
-              joinedAt: new Date(
-                String(data.joinedAt ?? new Date().toISOString()),
-              ),
-              status: 'ACTIVE',
-            },
-            update: {
-              firstName: String(data.firstName ?? ''),
-              fatherName: String(data.fatherName ?? ''),
-              familyName: String(data.familyName ?? ''),
-            },
-          });
+          const id = String(data.id);
+          const existing = await db.member.findFirst({ where: { id } });
+          if (existing) {
+            await db.member.updateMany({
+              where: { id },
+              data: {
+                firstName: String(data.firstName ?? ''),
+                fatherName: String(data.fatherName ?? ''),
+                familyName: String(data.familyName ?? ''),
+              },
+            });
+          } else {
+            await db.member.create({
+              data: {
+                id,
+                organizationId: org.organizationId,
+                firstName: String(data.firstName ?? ''),
+                fatherName: String(data.fatherName ?? ''),
+                familyName: String(data.familyName ?? ''),
+                birthDate: new Date(String(data.birthDate ?? '2010-01-01')),
+                joinedAt: new Date(
+                  String(data.joinedAt ?? new Date().toISOString()),
+                ),
+                status: 'ACTIVE',
+              },
+            });
+          }
         }
       }
     }

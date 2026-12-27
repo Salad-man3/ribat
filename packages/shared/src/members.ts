@@ -8,6 +8,7 @@ import {
   e164Phone,
   isoDate,
   isoDateTime,
+  personBirthDate,
   requiredName,
   uuid,
 } from './fields.js';
@@ -50,7 +51,7 @@ export const CreateMemberSchema = z.object({
   fatherName: requiredName,
   familyName: requiredName,
   motherName: z.string().trim().min(1).optional(),
-  birthDate: isoDate,
+  birthDate: personBirthDate,
   joinedAt: isoDate,
   phone: e164Phone.optional(),
   address: z.string().trim().min(1).optional(),

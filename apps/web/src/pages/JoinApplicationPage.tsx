@@ -163,6 +163,8 @@ export function JoinApplicationPage() {
               className={inputClass}
               value={birthDate}
               onChange={(e) => setBirthDate(e.target.value)}
+              min="1900-01-01"
+              max={new Date().toISOString().slice(0, 10)}
               required
             />
           </Field>
@@ -199,6 +201,8 @@ export function JoinApplicationPage() {
                 className={inputClass}
                 value={wardBirth}
                 onChange={(e) => setWardBirth(e.target.value)}
+                min="1900-01-01"
+                max={new Date().toISOString().slice(0, 10)}
                 required
               />
             </Field>

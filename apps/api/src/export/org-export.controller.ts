@@ -9,6 +9,10 @@ import {
 import { createZodValidationPipe } from '../common/zod-validation.pipe';
 import { OrgExportService, type ExportSelection } from './org-export.service';
 
+const ImportWorkbookSchema = z.object({
+  fileBase64: z.string().min(1),
+});
+
 const ExportSchema = z.object({
   selection: z
     .array(
@@ -55,7 +59,8 @@ export class OrgExportController {
   @OrgRoute('organization.manage')
   async importOrg(
     @CurrentOrg() org: OrgContext,
-    @Body() body: { fileBase64: string },
+    @Body(createZodValidationPipe(ImportWorkbookSchema))
+    body: z.infer<typeof ImportWorkbookSchema>,
   ) {
     const buffer = Buffer.from(body.fileBase64, 'base64');
     return this.exportService.importWorkbook(org, buffer);

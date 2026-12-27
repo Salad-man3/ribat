@@ -16,6 +16,7 @@ import {
   PrayerTimesEditor,
 } from '../components/PrayerTimesEditor';
 import { CustomFieldsDefinitionsPanel } from '../components/CustomFieldsDefinitionsPanel';
+import { OrgHolidaysPanel } from '../components/OrgHolidaysPanel';
 import { RecitationKindsPanel } from '../components/RecitationKindsPanel';
 import { TagsSettingsPanel } from '../components/TagsSettingsPanel';
 import { Button } from '../components/ui/button';
@@ -30,14 +31,25 @@ import {
 } from '../components/ui/form';
 
 import { PRAYER_METHODS, PRAYERS } from '../lib/domain';
+import { NavButton } from '../components/ui/nav-button';
 
 type HubSection = 'mosque' | 'extraFields';
 type MosqueTab = 'general' | 'messages';
+
+const SETTING_LINKS = [
+  { q: 'prayer', to: '/staff/organization', labelKey: 'organization.tabs.general' },
+  { q: 'whatsapp message', to: '/staff/organization', labelKey: 'organization.tabs.messages' },
+  { q: 'holiday', to: '/staff/organization', labelKey: 'holidays.title' },
+  { q: 'tag', to: '/staff/organization', labelKey: 'tags.title' },
+  { q: 'custom field', to: '/staff/organization', labelKey: 'customFields.title' },
+  { q: 'recitation', to: '/staff/organization', labelKey: 'recitationKinds.title' },
+] as const;
 
 export function OrganizationPage() {
   const { t } = useTranslation();
   const [section, setSection] = useState<HubSection>('mosque');
   const [mosqueTab, setMosqueTab] = useState<MosqueTab>('general');
+  const [settingsQuery, setSettingsQuery] = useState('');
   const org = useQuery({
     queryKey: ['organization'],
     queryFn: () => apiFetch<OrganizationResponse>('/api/v1/organization'),
@@ -52,6 +64,32 @@ export function OrganizationPage() {
   return (
     <section className="grid gap-6">
       <PageHeader chrome title={t('settings.title')} subtitle={org.data.slug} />
+      <Card title={t('settings.indexTitle')}>
+        <input
+          type="search"
+          className={inputClass}
+          placeholder={t('settings.indexPlaceholder')}
+          value={settingsQuery}
+          onChange={(e) => setSettingsQuery(e.target.value)}
+        />
+        <ul className="mt-3 grid gap-1 text-sm">
+          {SETTING_LINKS.filter((row) =>
+            settingsQuery.trim()
+              ? row.q.includes(settingsQuery.trim().toLowerCase()) ||
+                t(row.labelKey).toLowerCase().includes(settingsQuery.trim().toLowerCase())
+              : true,
+          ).map((row) => (
+            <li key={row.labelKey}>
+              <NavButton
+                to={row.to}
+                className="block rounded-lg px-2 py-1.5 font-medium text-accent hover:bg-paper"
+              >
+                {t(row.labelKey)}
+              </NavButton>
+            </li>
+          ))}
+        </ul>
+      </Card>
       <Segmented
         value={section}
         onChange={setSection}
@@ -112,6 +150,8 @@ function GeneralOrganizationForm({
     prayerOffsets: org.prayerOffsets,
     locale: org.locale,
     pointsEnabled: org.pointsEnabled,
+    storeEnabled: org.storeEnabled,
+    photosEnabled: org.photosEnabled,
     tagsEnabled: org.tagsEnabled,
     whatsappSetupTemplate: org.whatsappSetupTemplate,
   } satisfies UpdateOrganizationInput);
@@ -135,6 +175,7 @@ function GeneralOrganizationForm({
   });
 
   return (
+    <>
     <form
       className="grid gap-6"
       onSubmit={(e) => {
@@ -169,6 +210,16 @@ function GeneralOrganizationForm({
               label={t('organization.pointsEnabled')}
               checked={form.pointsEnabled}
               onChange={(pointsEnabled) => setForm({ ...form, pointsEnabled })}
+            />
+            <SwitchField
+              label={t('organization.storeEnabled')}
+              checked={form.storeEnabled ?? false}
+              onChange={(storeEnabled) => setForm({ ...form, storeEnabled })}
+            />
+            <SwitchField
+              label={t('organization.photosEnabled')}
+              checked={form.photosEnabled ?? false}
+              onChange={(photosEnabled) => setForm({ ...form, photosEnabled })}
             />
             <SwitchField
               label={t('organization.tagsEnabled')}
@@ -270,6 +321,8 @@ function GeneralOrganizationForm({
         ) : null}
       </div>
     </form>
+    <OrgHolidaysPanel />
+    </>
   );
 }
 

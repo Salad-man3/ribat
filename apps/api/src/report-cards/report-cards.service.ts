@@ -50,17 +50,25 @@ export class ReportCardsService {
         where: { teacherMemberId: org.memberId, endedAt: null },
         select: { courseId: true },
       });
-      const courseIds = teaches.map((t) => t.courseId);
-      const enrollments = courseIds.length
-        ? await db.enrollment.findMany({
-            where: { courseId: { in: courseIds }, status: 'ACTIVE' },
-            select: { memberId: true },
-          })
-        : [];
-      const memberIds = [...new Set(enrollments.map((e) => e.memberId))];
+      if (teaches.length > 0) {
+        const courseIds = teaches.map((t) => t.courseId);
+        const enrollments = await db.enrollment.findMany({
+          where: { courseId: { in: courseIds }, status: 'ACTIVE' },
+          select: { memberId: true },
+        });
+        const memberIds = [...new Set(enrollments.map((e) => e.memberId))];
+        const cards = await db.reportCard.findMany({
+          where: { ...where, status: 'DRAFT', memberId: { in: memberIds } },
+          orderBy: { createdAt: 'desc' },
+          include: { member: true, course: { select: { name: true } } },
+        });
+        return cards.map((c) => this.toResponse(c));
+      }
+      const memberId = query.memberId ?? org.memberId;
+      await this.access.relation(org, memberId);
       const cards = await db.reportCard.findMany({
-        where: { ...where, status: 'DRAFT', memberId: { in: memberIds } },
-        orderBy: { createdAt: 'desc' },
+        where: { memberId, status: 'PUBLISHED' },
+        orderBy: { publishedAt: 'desc' },
         include: { member: true, course: { select: { name: true } } },
       });
       return cards.map((c) => this.toResponse(c));
@@ -157,11 +165,16 @@ export class ReportCardsService {
     await this.assertCanComment(org, card.memberId, card.courseId);
 
     const updated = await db.$transaction(async (tx) => {
-      const row = await tx.reportCard.update({
+      const changed = await tx.reportCard.updateMany({
         where: { id },
         data: { teacherComment: input.teacherComment },
+      });
+      if (changed.count === 0) throw notFound('Report card');
+      const row = await tx.reportCard.findFirst({
+        where: { id },
         include: { member: true, course: { select: { name: true } } },
       });
+      if (!row) throw notFound('Report card');
       await this.audit.record(
         audit,
         {
@@ -192,11 +205,16 @@ export class ReportCardsService {
     if (card.status === 'PUBLISHED') throw conflict('Already published');
 
     const published = await db.$transaction(async (tx) => {
-      const row = await tx.reportCard.update({
+      const changed = await tx.reportCard.updateMany({
         where: { id },
         data: { status: 'PUBLISHED', publishedAt: new Date() },
+      });
+      if (changed.count === 0) throw notFound('Report card');
+      const row = await tx.reportCard.findFirst({
+        where: { id },
         include: { member: true, course: { select: { name: true } } },
       });
+      if (!row) throw notFound('Report card');
       await emit(tx, audit, {
         type: 'report.published',
         aggregateType: 'report_card',

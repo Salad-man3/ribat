@@ -70,6 +70,9 @@ Then open class mode, cache the kit online, go offline in browser DevTools, mark
 - Scope tenant-owned data by `organizationId`. Cross-tenant access must look like **404**, not 403.
 - User-facing copy in **English and Arabic** when you touch UI strings.
 - No secrets, invite codes, OTPs, or real personal data in the repo or logs.
+- Do not commit competitor product research (dashboard screenshots, scraped UI flows, third-party
+  login notes, or comparison write-ups). Keep that material in a private checkout outside public
+  `origin` (for example sibling `Private_Ribat/` under `All_Ribat`).
 - Offline class mode: after UI or sync changes, exercise `/teach` using `web build` + `web preview` (see [Testing the installed PWA](#testing-the-installed-pwa-and-offline-mode)).
 - Android shell changes: follow [apps/android/README.md](apps/android/README.md); run `pnpm android:update` when `twa-manifest.json` changes.
 

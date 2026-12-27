@@ -16,6 +16,8 @@ import {
 type OrganizationSettings = {
   locale?: 'ar' | 'en';
   pointsEnabled?: boolean;
+  storeEnabled?: boolean;
+  photosEnabled?: boolean;
   tagsEnabled?: boolean;
   orgAdminPermissions?: S1Permission[];
   memberLimit?: number | null;
@@ -69,6 +71,8 @@ export function toOrganizationResponse(
     prayerOffsets,
     locale: settings.locale ?? 'ar',
     pointsEnabled: settings.pointsEnabled ?? false,
+    storeEnabled: settings.storeEnabled ?? false,
+    photosEnabled: settings.photosEnabled ?? false,
     tagsEnabled: settings.tagsEnabled ?? false,
     orgAdminPermissions,
     memberLimit: settings.memberLimit ?? null,
@@ -98,6 +102,10 @@ export function mergeUpdateData(
   if (input.locale !== undefined) nextSettings.locale = input.locale;
   if (input.pointsEnabled !== undefined)
     nextSettings.pointsEnabled = input.pointsEnabled;
+  if (input.storeEnabled !== undefined)
+    nextSettings.storeEnabled = input.storeEnabled;
+  if (input.photosEnabled !== undefined)
+    nextSettings.photosEnabled = input.photosEnabled;
   if (input.tagsEnabled !== undefined)
     nextSettings.tagsEnabled = input.tagsEnabled;
   if (input.orgAdminPermissions !== undefined) {

@@ -9,7 +9,14 @@ export type NavGroupItem = {
 };
 export type NavEntry = NavLinkItem | NavGroupItem;
 
-export type NavZoneId = 'today' | 'people' | 'teaching' | 'mosque' | 'record';
+export type NavZoneId =
+  | 'today'
+  | 'people'
+  | 'teaching'
+  | 'followup'
+  | 'motivation'
+  | 'mosque'
+  | 'record';
 
 export type NavZone = {
   id: NavZoneId;
@@ -21,9 +28,7 @@ export type PhoneTab = {
   to: string;
   matchPrefix: string;
   labelKey: string;
-  /** NavLink `end` for exact match (lobby home). */
   end?: boolean;
-  /** Path prefixes that keep this tab highlighted (e.g. teaching hub). */
   alsoActiveUnder?: string[];
 };
 
@@ -35,30 +40,31 @@ type TabRoute = {
   alsoActiveUnder?: string[];
 };
 
-/** Four bottom tabs: Today, People, Teaching, Mosque. Everything else is in the menu drawer. */
 const STAFF_TAB_ROUTES: TabRoute[] = [
   { path: '/staff', labelKey: 'nav.staff', end: true },
   {
-    path: '/staff/members',
-    labelKey: 'nav.zone.people',
-    matchPrefix: '/staff/members',
-    alsoActiveUnder: ['/staff/roles'],
+    path: '/staff/decisions',
+    labelKey: 'nav.decisions',
+    matchPrefix: '/staff/decisions',
+    alsoActiveUnder: ['/staff/excuses', '/staff/members/accounts'],
   },
   {
     path: '/staff/courses',
     labelKey: 'nav.tab.courses',
     matchPrefix: '/staff/courses',
     alsoActiveUnder: [
-      '/staff/reports',
-      '/staff/materials',
-      '/staff/excuses',
+      '/staff/placement',
       '/staff/programs',
+      '/staff/doroos',
+      '/staff/calendar',
+      '/staff/plans',
     ],
   },
   {
     path: '/staff/organization',
     labelKey: 'nav.zone.mosque',
     matchPrefix: '/staff/organization',
+    alsoActiveUnder: ['/staff/reports', '/staff/alerts', '/staff/motivation'],
   },
 ];
 
@@ -89,19 +95,28 @@ const MAX_PHONE_TABS = 4;
 
 const TEACHING_PATH_PREFIXES = [
   '/staff/courses',
-  '/staff/reports',
-  '/staff/materials',
-  '/staff/excuses',
+  '/staff/placement',
+  '/staff/doroos',
+  '/staff/calendar',
+  '/staff/plans',
   '/staff/programs',
 ];
 
-const PEOPLE_PATH_PREFIXES = ['/staff/members', '/staff/roles'];
+const PEOPLE_PATH_PREFIXES = ['/staff/members', '/staff/roles', '/staff/team'];
 
-/** Staff sidebar / drawer zones — same grouping on desktop and phone menu. */
+const FOLLOWUP_PATH_PREFIXES = [
+  '/staff/reports',
+  '/staff/alerts',
+  '/staff/excuses',
+];
+
+const MOTIVATION_PATH_PREFIXES = ['/staff/motivation'];
+
 export function navZonesFor(
   role: MembershipRole,
   activeView: ActiveView | null,
   can: (permission: S1Permission) => boolean,
+  pointsEnabled = false,
 ): NavZone[] {
   if (role === 'GUARDIAN') {
     return [
@@ -127,11 +142,28 @@ export function navZonesFor(
     ];
   }
 
+  const todayEntries: NavEntry[] = [
+    { kind: 'link', to: '/staff', label: 'nav.staff' },
+  ];
+  if (can('memberships.manage')) {
+    todayEntries.push({
+      kind: 'link',
+      to: '/staff/decisions',
+      label: 'nav.decisions',
+    });
+  }
+  if (can('courses.manage')) {
+    todayEntries.push({
+      kind: 'link',
+      to: '/staff/calendar',
+      label: 'nav.calendar',
+    });
+  }
   const zones: NavZone[] = [
     {
       id: 'today',
       labelKey: 'nav.zone.today',
-      entries: [{ kind: 'link', to: '/staff', label: 'nav.staff' }],
+      entries: todayEntries,
     },
   ];
 
@@ -146,6 +178,7 @@ export function navZonesFor(
         { to: '/staff/members/accounts', label: 'nav.accountMgmt' },
       ],
     });
+    people.push({ kind: 'link', to: '/staff/team', label: 'nav.team' });
   }
   if (can('memberships.manage')) {
     people.push({ kind: 'link', to: '/staff/roles', label: 'nav.roles' });
@@ -163,28 +196,46 @@ export function navZonesFor(
     });
     teaching.push({ kind: 'link', to: '/staff/courses', label: 'nav.courses' });
     teaching.push({ kind: 'link', to: '/staff/doroos', label: 'nav.doroos' });
-    teaching.push({
-      kind: 'link',
-      to: '/staff/calendar',
-      label: 'nav.calendar',
-    });
-    teaching.push({ kind: 'link', to: '/staff/reports', label: 'nav.reports' });
-  }
-  if (can('materials.manage')) {
+    teaching.push({ kind: 'link', to: '/staff/plans', label: 'nav.plans' });
     teaching.push({
       kind: 'link',
       to: '/staff/materials',
       label: 'nav.materials',
     });
   }
-  if (can('members.manage')) {
-    teaching.push({ kind: 'link', to: '/staff/excuses', label: 'nav.excuses' });
-  }
   if (teaching.length) {
     zones.push({
       id: 'teaching',
       labelKey: 'nav.zone.teaching',
       entries: teaching,
+    });
+  }
+
+  const followup: NavEntry[] = [];
+  if (can('courses.manage')) {
+    followup.push({ kind: 'link', to: '/staff/reports', label: 'nav.reports' });
+  }
+  if (can('organization.manage')) {
+    followup.push({ kind: 'link', to: '/staff/alerts', label: 'nav.alerts' });
+  }
+  if (can('members.manage')) {
+    followup.push({ kind: 'link', to: '/staff/excuses', label: 'nav.excuses' });
+  }
+  if (followup.length) {
+    zones.push({
+      id: 'followup',
+      labelKey: 'nav.zone.followup',
+      entries: followup,
+    });
+  }
+
+  if (pointsEnabled && can('organization.manage')) {
+    zones.push({
+      id: 'motivation',
+      labelKey: 'nav.zone.motivation',
+      entries: [
+        { kind: 'link', to: '/staff/motivation', label: 'nav.motivation' },
+      ],
     });
   }
 
@@ -210,16 +261,17 @@ export function navZonesFor(
   return zones;
 }
 
-/** Flat nav list (zones in order) for titles and reach checks. */
 export function navFor(
   role: MembershipRole,
   activeView: ActiveView | null,
   can: (permission: S1Permission) => boolean,
+  pointsEnabled = false,
 ): NavEntry[] {
-  return navZonesFor(role, activeView, can).flatMap((z) => z.entries);
+  return navZonesFor(role, activeView, can, pointsEnabled).flatMap(
+    (z) => z.entries,
+  );
 }
 
-/** @deprecated Use navZonesFor. Kept for tests migrating off primary/more split. */
 export function splitNavEntries(entries: NavEntry[]): {
   primary: NavEntry[];
   more: NavEntry[];
@@ -252,7 +304,6 @@ export function flattenNavLinks(
   return out;
 }
 
-/** True if this destination appears in the role nav (before notifications/devices). */
 export function canReachPath(entries: NavEntry[], path: string): boolean {
   const flat = flattenNavLinks(entries);
   if (path === '/staff/members') {
@@ -264,11 +315,24 @@ export function canReachPath(entries: NavEntry[], path: string): boolean {
   if (path === '/staff/organization') {
     return flat.some((l) => l.to === '/staff/organization');
   }
-  if (TEACHING_PATH_PREFIXES.includes(path)) {
-    return flat.some((l) => TEACHING_PATH_PREFIXES.includes(l.to));
+  if (
+    TEACHING_PATH_PREFIXES.includes(path) ||
+    FOLLOWUP_PATH_PREFIXES.includes(path) ||
+    MOTIVATION_PATH_PREFIXES.includes(path)
+  ) {
+    return flat.some((l) =>
+      [
+        ...TEACHING_PATH_PREFIXES,
+        ...FOLLOWUP_PATH_PREFIXES,
+        ...MOTIVATION_PATH_PREFIXES,
+      ].includes(l.to),
+    );
   }
-  if (path === '/staff/roles') {
-    return flat.some((l) => l.to === '/staff/roles');
+  if (path === '/staff/roles' || path === '/staff/team') {
+    return flat.some((l) => l.to === path || l.matchPrefix === path);
+  }
+  if (path === '/staff/decisions') {
+    return flat.some((l) => l.to === '/staff/decisions');
   }
   if (path === '/teach') {
     return flat.some((l) => l.to === '/teach');
@@ -309,7 +373,6 @@ export function phoneTabsFromNav(entries: NavEntry[]): PhoneTab[] {
 
 type TitleMatch = { prefix: string; labelKey: string };
 
-/** Longest nav prefix wins (member profile → Members, not Directory). */
 export function mobileScreenTitleKey(
   pathname: string,
   entries: NavEntry[],
@@ -334,8 +397,7 @@ export function mobileScreenTitleKey(
       (p) => pathname === p || pathname.startsWith(`${p}/`),
     )
   ) {
-    const people = matches.find((m) => m.prefix === '/staff/members');
-    if (people) return 'nav.zone.people';
+    return 'nav.zone.people';
   }
   if (
     TEACHING_PATH_PREFIXES.some(
@@ -344,6 +406,13 @@ export function mobileScreenTitleKey(
   ) {
     const courses = matches.find((m) => m.prefix === '/staff/courses');
     if (courses) return courses.labelKey;
+  }
+  if (
+    FOLLOWUP_PATH_PREFIXES.some(
+      (p) => pathname === p || pathname.startsWith(`${p}/`),
+    )
+  ) {
+    return 'nav.zone.followup';
   }
   matches.sort((a, b) => b.prefix.length - a.prefix.length);
   for (const { prefix, labelKey } of matches) {

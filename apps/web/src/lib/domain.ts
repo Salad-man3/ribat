@@ -87,6 +87,22 @@ export function formatTime(iso: string, locale: string, timeZone?: string) {
   });
 }
 
+/** 24-hour clock, for places too narrow for "06:00 ص – 06:15 ص". */
+export function formatTimeRangeShort(
+  start: string,
+  end: string,
+  timeZone?: string,
+) {
+  const clock = (iso: string) =>
+    new Date(iso).toLocaleTimeString('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+      timeZone,
+    });
+  return `${clock(start)} – ${clock(end)}`;
+}
+
 /** Each end is bidi-isolated: Arabic "ص/م" inside a forced-LTR span scrambled the order. */
 export function formatTimeRange(
   start: string,

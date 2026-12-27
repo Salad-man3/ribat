@@ -11,7 +11,7 @@ describe('phoneTabsFromNav', () => {
     const tabs = phoneTabsFromNav(entries);
     expect(tabs.map((t) => t.matchPrefix)).toEqual([
       '/staff',
-      '/staff/members',
+      '/staff/decisions',
       '/staff/courses',
       '/staff/organization',
     ]);
@@ -25,10 +25,7 @@ describe('phoneTabsFromNav', () => {
   it('drops tabs the role cannot reach instead of backfilling', () => {
     const entries = navFor('ORG_ADMIN', 'ADMIN', (p) => p === 'courses.manage');
     const tabs = phoneTabsFromNav(entries);
-    expect(tabs.map((t) => t.matchPrefix)).toEqual([
-      '/staff',
-      '/staff/courses',
-    ]);
+    expect(tabs.map((t) => t.matchPrefix)).toEqual(['/staff', '/staff/courses']);
   });
 
   it('member view uses portal, class, and reports tabs', () => {

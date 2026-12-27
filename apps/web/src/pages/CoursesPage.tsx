@@ -30,6 +30,7 @@ import {
   RecordRow,
   Segmented,
 } from '../components/ui/form';
+import { useProgramFilter } from '../hooks/use-program-filter';
 const FILTERS: (CourseStatus | 'CURRENT')[] = [
   'CURRENT',
   'DRAFT',
@@ -49,6 +50,7 @@ export function statusTone(status: CourseStatus) {
 
 export function CoursesPage() {
   const { t } = useTranslation();
+  const { programId } = useProgramFilter();
   const [tab, setTab] = useState<'courses' | 'programs'>('courses');
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('CURRENT');
   const courses = useQuery({
@@ -58,6 +60,9 @@ export function CoursesPage() {
         `/api/v1/courses${filter === 'CURRENT' ? '' : `?status=${filter}`}`,
       ),
   });
+  const visibleCourses = (courses.data ?? []).filter(
+    (c) => !programId || c.programId === programId,
+  );
 
   return (
     <section className="grid gap-6">
@@ -96,11 +101,11 @@ export function CoursesPage() {
             }
           >
             {courses.isError ? <ErrorText error={courses.error} /> : null}
-            {courses.data?.length === 0 ? (
+            {visibleCourses.length === 0 ? (
               <Empty>{t('courses.empty')}</Empty>
             ) : null}
             <ul className="divide-y divide-line">
-              {(courses.data ?? []).map((course) => (
+              {visibleCourses.map((course) => (
                 <li key={course.id}>
                   <RecordRow
                     to={`/staff/courses/${course.id}`}

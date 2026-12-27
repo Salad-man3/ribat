@@ -233,6 +233,7 @@ export function useClassSessionView(sessionId: string | undefined) {
       explanationProgress: [],
       recitationKinds: [],
       memberHifzMaps,
+      planTargets: [],
     };
 
     for (const r of roster) {

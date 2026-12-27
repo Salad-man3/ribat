@@ -4,6 +4,8 @@ import { CustomFieldsModule } from '../custom-fields/custom-fields.module';
 import { MaterialsModule } from '../materials/materials.module';
 import { CourseAccessService } from './course-access.service';
 import { CoursesController } from './courses.controller';
+import { CourseMaterialsService } from './course-materials.service';
+import { CourseTeachersService } from './course-teachers.service';
 import { CoursesService } from './courses.service';
 import { EnrollmentsController } from './enrollments.controller';
 import { StaffPlacementController } from './staff-placement.controller';
@@ -30,6 +32,8 @@ import { SessionGeneratorService } from './session-generator.service';
   providers: [
     CourseAccessService,
     CoursesService,
+    CourseMaterialsService,
+    CourseTeachersService,
     EnrollmentsService,
     GroupsService,
     ScheduleService,

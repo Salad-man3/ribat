@@ -22,6 +22,7 @@ const kit = (memberId = ME): ClassKit => ({
   explanationProgress: [],
   recitationKinds: [],
   memberHifzMaps: [],
+  planTargets: [],
 });
 
 const markDraft = (n: number, status: 'PRESENT' | 'ABSENT' = 'PRESENT') => ({

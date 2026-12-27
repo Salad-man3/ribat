@@ -49,10 +49,22 @@ export class SessionGeneratorService {
 
     let wanted: ReturnType<typeof generateSessions> = [];
     if (course.status === 'ACTIVE') {
-      const [rules, pauses] = await Promise.all([
+      const [rules, pauses, orgHolidays] = await Promise.all([
         db.courseSchedule.findMany({ where: { courseId } }),
         db.coursePause.findMany({ where: { courseId } }),
+        db.orgHoliday.findMany(),
       ]);
+      const holidayPauses = orgHolidays
+        .filter(
+          (h) =>
+            h.scope === 'ORGANIZATION' ||
+            (Array.isArray(h.courseIds) &&
+              (h.courseIds as string[]).includes(courseId)),
+        )
+        .map((h) => ({
+          fromDate: toDateString(h.fromDate),
+          toDate: toDateString(h.toDate),
+        }));
       wanted = generateSessions({
         settings,
         course: window,
@@ -61,10 +73,13 @@ export class SessionGeneratorService {
           effectiveFrom: toDateString(r.effectiveFrom),
           effectiveTo: r.effectiveTo ? toDateString(r.effectiveTo) : null,
         })),
-        pauses: pauses.map((p) => ({
-          fromDate: toDateString(p.fromDate),
-          toDate: toDateString(p.toDate),
-        })),
+        pauses: [
+          ...pauses.map((p) => ({
+            fromDate: toDateString(p.fromDate),
+            toDate: toDateString(p.toDate),
+          })),
+          ...holidayPauses,
+        ],
         from: today,
         to: addDays(today, HORIZON_DAYS - 1),
       }).filter((s) => s.startsAt > now);

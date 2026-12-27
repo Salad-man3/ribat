@@ -504,6 +504,15 @@ export const ClassKitSchema = z.object({
       lastLog: LastRecitationSchema.nullable(),
     }),
   ),
+  planTargets: z
+    .array(
+      z.object({
+        memberId: uuid,
+        nextTargetPage: z.number().int(),
+        pagesPerSession: z.number().int(),
+      }),
+    )
+    .default([]),
 });
 export type ClassKit = z.infer<typeof ClassKitSchema>;
 

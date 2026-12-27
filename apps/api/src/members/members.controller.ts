@@ -4,12 +4,15 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   ParseUUIDPipe,
   Patch,
   Post,
   Query,
   Req,
+  Res,
 } from '@nestjs/common';
+import type { Response } from 'express';
 import type { Request } from 'express';
 import {
   CreateGuardianLinkSchema,
@@ -41,11 +44,15 @@ import type { SessionContext } from '../auth/sessions.service';
 import { createZodValidationPipe } from '../common/zod-validation.pipe';
 import { MembershipsService } from '../memberships/memberships.service';
 import { MembersService } from './members.service';
+import { MemberAccessTokensService } from './member-access-tokens.service';
+import { MemberPhotosService } from './member-photos.service';
 
 @Controller('members')
 export class MembersController {
   constructor(
     private readonly membersService: MembersService,
+    private readonly memberPhotos: MemberPhotosService,
+    private readonly accessTokens: MemberAccessTokensService,
     private readonly membershipsService: MembershipsService,
     private readonly householdsService: HouseholdsService,
     private readonly guardiansService: GuardiansService,
@@ -78,6 +85,7 @@ export class MembersController {
       org.organizationId,
       body,
       this.auditCtx(org, session, req),
+      org.role,
     );
   }
 
@@ -104,6 +112,7 @@ export class MembersController {
       id,
       body,
       this.auditCtx(org, session, req),
+      org.role,
     );
   }
 
@@ -228,6 +237,67 @@ export class MembersController {
       body.role,
       this.auditCtx(org, session, req),
     );
+  }
+
+  @Post(':id/photo')
+  @OrgRoute('members.manage')
+  async uploadPhoto(
+    @CurrentOrg() org: OrgContext,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Req() req: Request,
+  ) {
+    const chunks: Buffer[] = [];
+    for await (const chunk of req) chunks.push(chunk as Buffer);
+    const body = Buffer.concat(chunks);
+    return this.memberPhotos.upload(org, id, body, req.headers['content-type']);
+  }
+
+  @Get(':id/photo/url')
+  @OrgRoute('members.manage')
+  photoUrl(@CurrentOrg() org: OrgContext, @Param('id', ParseUUIDPipe) id: string) {
+    return this.memberPhotos.openUrl(org, id);
+  }
+
+  @Get(':id/photo/file')
+  @OrgRoute('members.manage')
+  async photoFile(
+    @CurrentOrg() org: OrgContext,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Query('exp', ParseIntPipe) exp: number,
+    @Query('sig') sig: string,
+    @Res() res: Response,
+  ) {
+    const photoKey = await this.memberPhotos.photoKey(org.organizationId, id);
+    if (!photoKey || !this.memberPhotos.verifySig(photoKey, exp, sig)) {
+      res.status(404).end();
+      return;
+    }
+    const buf = await this.memberPhotos.readFile(
+      org.organizationId,
+      id,
+      photoKey,
+    );
+    res.setHeader('Content-Type', 'image/jpeg');
+    res.setHeader('Cache-Control', 'private, max-age=300');
+    res.send(buf);
+  }
+
+  @Post(':id/access-token')
+  @OrgRoute('members.manage')
+  accessToken(
+    @CurrentOrg() org: OrgContext,
+    @Param('id', ParseUUIDPipe) memberId: string,
+  ) {
+    return this.accessTokens.createMemberAccessToken(org, memberId);
+  }
+
+  @Post(':id/access-token/revoke')
+  @OrgRoute('members.manage')
+  revokeAccessToken(
+    @CurrentOrg() org: OrgContext,
+    @Param('id', ParseUUIDPipe) memberId: string,
+  ) {
+    return this.accessTokens.revokeMemberAccessTokens(org, memberId);
   }
 
   @Post(':id/access/reset-code')

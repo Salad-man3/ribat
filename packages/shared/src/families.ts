@@ -288,6 +288,8 @@ export const NotificationTypeSchema = z.enum([
   'SESSION_NOT_TAKEN',
   'ANNOUNCEMENT',
   'REPORT_CARD',
+  'FOLLOW_UP_ALERT',
+  'STORE_REDEMPTION',
 ] as const);
 export type NotificationType = z.infer<typeof NotificationTypeSchema>;
 

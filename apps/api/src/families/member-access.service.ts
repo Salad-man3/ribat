@@ -33,6 +33,27 @@ export class MemberAccessService {
     throw forbidden();
   }
 
+  /**
+   * Memorization plan targets only: also open to a teacher of a course the member is active in.
+   * Kept apart from `relation`, which guards progress, exams, excuses and report cards.
+   */
+  async assertCanReadPlan(org: OrgContext, memberId: string): Promise<void> {
+    if (org.memberId) {
+      const teaches = await this.prisma
+        .forOrganization(org.organizationId)
+        .teachingAssignment.findFirst({
+          where: {
+            teacherMemberId: org.memberId,
+            endedAt: null,
+            course: { enrollments: { some: { memberId, status: 'ACTIVE' } } },
+          },
+          select: { id: true },
+        });
+      if (teaches) return;
+    }
+    await this.relation(org, memberId);
+  }
+
   /** The caller's own member id plus their wards — whose excuses and timetables they follow. */
   async family(
     org: OrgContext,

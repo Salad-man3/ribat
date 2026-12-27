@@ -11,6 +11,15 @@ export const requiredName = z.string().trim().min(1, 'Required');
 /** Calendar date. Zod checks that the day exists, so 2015-02-31 fails. */
 export const isoDate = z.string().date();
 
+/** A living person's birth date: a real calendar day, not before 1900, not after today. */
+export const personBirthDate = isoDate.refine(
+  (value) => {
+    if (value < '1900-01-01') return false;
+    return value <= new Date().toISOString().slice(0, 10);
+  },
+  { message: 'Birth date is not possible' },
+);
+
 /** `toISOString()` form, for example 2026-10-08T12:00:00.000Z. */
 export const isoDateTime = z.string().datetime();
 

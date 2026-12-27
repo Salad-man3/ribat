@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { AuthModule } from '../auth/auth.module';
 import { OutboxService } from '../events/outbox.service';
 import { StatsJobsModule } from '../stats/stats-jobs.module';
@@ -11,10 +11,16 @@ import { HomeworkService } from './homework.service';
 import { MemberAccessService } from './member-access.service';
 import { PortalService } from './portal.service';
 import { AwqafService } from './awqaf.service';
+import { AlertsModule } from '../alerts/alerts.module';
 
 /** S4: families, homework, notifications, and the event outbox that feeds them (ADR-0009). */
 @Module({
-  imports: [AuthModule, ProgressModule, StatsJobsModule],
+  imports: [
+    AuthModule,
+    ProgressModule,
+    StatsJobsModule,
+    AlertsModule,
+  ],
   controllers: [FamiliesController],
   exports: [MemberAccessService],
   providers: [

@@ -34,4 +34,13 @@ describe('resolveWhatsappSetupTemplate', () => {
     expect(href).toContain('https://wa.me/963999123456');
     expect(href).toContain('AB23DEF4');
   });
+
+  it('builds an https click-to-chat url with a single encoding pass', () => {
+    const message = 'السلام عليكم\nافتح https://example.test/setup/password';
+    const href = whatsappSetupChatUrl('+963999123456', message);
+    expect(href.startsWith('https://wa.me/963999123456?text=')).toBe(true);
+    expect(href.startsWith('whatsapp:')).toBe(false);
+    expect(href).not.toMatch(/%25/i);
+    expect(new URL(href).searchParams.get('text')).toBe(message);
+  });
 });

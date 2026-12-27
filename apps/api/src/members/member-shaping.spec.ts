@@ -14,6 +14,7 @@ const member = {
   phone: '+963900000000',
   address: 'secret',
   schoolGrade: null,
+  photoKey: null,
   schoolName: null,
   studyStatus: null,
   university: null,
