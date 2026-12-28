@@ -22,7 +22,6 @@ const ICONS: Record<string, string> = {
   'nav.announcements': '📢',
   'nav.library': '🗂',
   'nav.notifications': '🔔',
-  'nav.devices': '📱',
   'nav.teach': '▶',
   'nav.member': '◇',
   'nav.profile': '◆',

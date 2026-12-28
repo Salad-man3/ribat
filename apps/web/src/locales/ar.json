@@ -20,7 +20,6 @@
     "roles": "الأدوار والصلاحيات",
     "audit": "النشاط",
     "organization": "إعدادات",
-    "devices": "الأجهزة",
     "member": "بوابتي",
     "profile": "ملفي",
     "guardian": "بوابة الأسرة",
@@ -56,8 +55,7 @@
     }
   },
   "search": {
-    "placeholder": "ابحث عن طالب أو حلقة…",
-    "close": "إغلاق"
+    "placeholder": "ابحث عن طالب أو حلقة…"
   },
   "decisions": {
     "title": "ينتظر قرارك",
@@ -546,8 +544,6 @@
   },
   "settings": {
     "title": "إعدادات",
-    "indexTitle": "ابحث عن إعداد",
-    "indexPlaceholder": "بحث في الإعدادات…",
     "hub": {
       "mosque": "إعدادات المسجد",
       "extraFields": "حقول إضافية"
@@ -758,14 +754,6 @@
         "removed": "{{actor}} أزال شرطاً من «{{target}}»"
       }
     }
-  },
-  "devices": {
-    "title": "الأجهزة المتصلة",
-    "subtitle": "سجّل الخروج من هاتف لم تعد تستخدمه.",
-    "current": "هذا الجهاز",
-    "lastSeen": "آخر ظهور",
-    "revoke": "تسجيل خروج",
-    "signOutEverywhere": "الخروج من كل الأجهزة"
   },
   "notFound": {
     "title": "غير موجود",

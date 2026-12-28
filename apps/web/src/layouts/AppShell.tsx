@@ -271,10 +271,7 @@ export function AppShell() {
       ];
 
   const utilityNav: NavEntry[] = membership
-    ? [
-        { kind: 'link', to: '/notifications', label: 'nav.notifications' },
-        { kind: 'link', to: '/account/devices', label: 'nav.devices' },
-      ]
+    ? [{ kind: 'link', to: '/notifications', label: 'nav.notifications' }]
     : [];
 
   const nav: NavEntry[] = [...roleNav, ...utilityNav];

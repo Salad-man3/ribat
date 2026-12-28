@@ -1,5 +1,7 @@
 import type { ActiveView, MembershipRole, S1Permission } from '@ribat/shared';
 
+const demo = import.meta.env.VITE_DEMO === 'true';
+
 export type NavLinkItem = { kind: 'link'; to: string; label: string };
 export type NavGroupItem = {
   kind: 'group';
@@ -251,7 +253,9 @@ export function navZonesFor(
 
   const record: NavEntry[] = [];
   if (can('audit.read')) {
-    record.push({ kind: 'link', to: '/staff/audit', label: 'nav.audit' });
+    if (!demo) {
+      record.push({ kind: 'link', to: '/staff/audit', label: 'nav.audit' });
+    }
     record.push({ kind: 'link', to: '/staff/events', label: 'nav.events' });
   }
   if (record.length) {
@@ -351,7 +355,7 @@ function tabRoutesFor(entries: NavEntry[]): TabRoute[] {
   return STAFF_TAB_ROUTES;
 }
 
-const PHONE_UTILITY_TAB_PATHS = new Set(['/notifications', '/account/devices']);
+const PHONE_UTILITY_TAB_PATHS = new Set(['/notifications']);
 
 export function phoneTabsFromNav(entries: NavEntry[]): PhoneTab[] {
   const routes = tabRoutesFor(entries);

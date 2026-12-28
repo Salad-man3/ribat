@@ -3,7 +3,6 @@ import { AppShell } from '../layouts/AppShell';
 import { ClassSessionPage } from '../pages/ClassSessionPage';
 import { HifzLogPage } from '../pages/HifzLogPage';
 import { TodayPage } from '../pages/TodayPage';
-import { AccountDevicesPage } from '../pages/AccountDevicesPage';
 import { AuditPage } from '../pages/AuditPage';
 import { CourseDetailPage } from '../pages/CourseDetailPage';
 import { CoursesPage } from '../pages/CoursesPage';
@@ -44,6 +43,12 @@ import { TvDisplayPage } from '../pages/TvDisplayPage';
 import { MemberIdCardPage } from '../pages/MemberIdCardPage';
 import { ClassModeRoute } from './ClassModeRoute';
 import { ProtectedRoute, RoleHomeRedirect } from './ProtectedRoute';
+
+const demo = import.meta.env.VITE_DEMO === 'true';
+
+const staffAuditRoute = demo
+  ? []
+  : [{ path: 'staff/audit' as const, element: <AuditPage /> }];
 
 export const router = createBrowserRouter([
   {
@@ -96,7 +101,10 @@ export const router = createBrowserRouter([
                     path: 'staff/members/:id/id-card',
                     element: <MemberIdCardPage />,
                   },
-                  { path: 'staff/roles', element: <RolesPage /> },
+                  {
+                    path: 'staff/roles',
+                    element: <RolesPage />,
+                  },
                   { path: 'staff/courses', element: <CoursesPage /> },
                   {
                     path: 'staff/programs/:id',
@@ -109,7 +117,7 @@ export const router = createBrowserRouter([
                   { path: 'staff/materials', element: <MaterialsPage /> },
                   { path: 'member/courses/:id', element: <CourseDetailPage /> },
                   { path: 'staff/organization', element: <OrganizationPage /> },
-                  { path: 'staff/audit', element: <AuditPage /> },
+                  ...staffAuditRoute,
                   { path: 'staff/excuses', element: <ExcusesPage /> },
                   { path: 'staff/events', element: <FailedEventsPage /> },
                   { path: 'staff/reports', element: <ReportsPage /> },
@@ -142,7 +150,6 @@ export const router = createBrowserRouter([
                     path: 'guardian/members/:id',
                     element: <GuardianMemberPage />,
                   },
-                  { path: 'account/devices', element: <AccountDevicesPage /> },
                   { path: '*', element: <NotFoundPage /> },
                 ],
               },
