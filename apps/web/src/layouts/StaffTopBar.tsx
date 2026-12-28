@@ -26,7 +26,7 @@ export function StaffTopBar({ unread }: { unread: number }) {
   const activePrograms = (programs.data ?? []).filter((p) => !p.archivedAt);
 
   return (
-    <header className="sticky top-0 z-20 hidden min-h-[3.5rem] border-b border-line bg-surface/95 px-6 py-3 backdrop-blur md:flex md:items-center md:gap-4">
+    <header className="sticky top-0 z-20 hidden min-h-[3.5rem] overflow-visible border-b border-line bg-surface/95 px-6 py-3 backdrop-blur md:flex md:items-center md:gap-4">
       {can('courses.manage') && activePrograms.length > 0 ? (
         <label className="grid shrink-0 gap-0.5 text-[11px] font-medium text-muted">
           <span className="sr-only">{t('courses.tab.programs')}</span>

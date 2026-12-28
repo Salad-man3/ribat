@@ -46,17 +46,19 @@ export function QuickSearch({ className }: { className?: string }) {
       <input
         ref={inputRef}
         type="search"
+        enterKeyHint="search"
         className={inputClass}
         placeholder={t('search.placeholder')}
         value={q}
         onChange={(e) => setQ(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === 'Escape') clear();
-        }}
-        onBlur={() => {
-          window.setTimeout(() => clear(), 120);
+          if (e.key === 'Escape') {
+            clear();
+            inputRef.current?.blur();
+          }
         }}
         aria-label={t('search.placeholder')}
+        aria-expanded={showDropdown && hasHits}
         autoComplete="off"
       />
       {showDropdown && hasHits ? (
